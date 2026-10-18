@@ -7,6 +7,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
+        controlesCss: resolve(import.meta.dirname, 'controles-css.html'),
         gridsTables: resolve(import.meta.dirname, 'grids-tables.html'),
         anatomia: resolve(import.meta.dirname, 'anatomia.html'),
         regras: resolve(import.meta.dirname, 'regras.html'),

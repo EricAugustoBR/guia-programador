@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia do Programador — Controles Visuais & Efeitos CSS de Componentes</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Guia visual e interativo dos controles CSS aplicados a componentes de front-end: tipos de borda, curvaturas (border-radius), sombras (box-shadow/drop-shadow), foco acessível, vidro fosco e microinterações."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/controles-css.css" />
+  </head>
+  <body>
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="./index.html" class="brand" aria-label="Página Inicial do Guia do Programador">
+          <div class="brand-icon">GP</div>
+          <div>
+            <div class="brand-title">Guia do Programador</div>
+          </div>
+          <span class="brand-badge">Controles CSS</span>
+        </a>
+
+        <!-- Navegação Agrupada em 3 Seções -->
+        <nav class="nav-sections" id="nav-sections" aria-label="Páginas do Guia por Seções">
+          
+          <!-- SEÇÃO 1: INTERFACE & UI -->
+          <div class="nav-section-dropdown" data-section="ui">
+            <button type="button" class="nav-section-trigger is-active-section" aria-haspopup="true" aria-expanded="false" id="nav-trigger-ui">
+              <span class="nav-section-dot nav-dot-ui"></span>
+              <span>Interface & UI</span>
+              <span class="nav-section-badge">6</span>
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="nav-mega-menu" role="menu" aria-labelledby="nav-trigger-ui">
+              <div class="nav-mega-header">
+                <div class="nav-mega-header-info">
+                  <span class="nav-mega-title">Interface & UI/UX</span>
+                  <span class="nav-mega-desc">— Componentes vivos, CSS moderno e layouts</span>
+                </div>
+                <span class="nav-mega-count">6 guias</span>
+              </div>
+              <div class="nav-mega-grid nav-grid-ui">
+                <a href="./index.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="3" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="3" width="7" height="7"></rect>
+                      <rect x="14" y="14" width="7" height="7"></rect>
+                      <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Controles UI/UX
+                    </div>
+                    <div class="nav-mega-item-desc">Botões, inputs, modais e acessibilidade nativa</div>
+                  </div>
+                </a>
+
+                <a href="./controles-css.html" class="nav-mega-item is-current" role="menuitem" aria-current="page">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 20V10"></path>
+                      <path d="M18 20V4"></path>
+                      <path d="M6 20v-4"></path>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Controles CSS
+                      <span class="nav-mega-current-tag">Atual</span>
+                    </div>
+                    <div class="nav-mega-item-desc">Bordas, curvaturas, sombras e efeitos de superfície</div>
+                  </div>
+                </a>
+
+                <a href="./grids-tables.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="3" y1="6" x2="21" y2="6"></line>
+                      <line x1="3" y1="12" x2="21" y2="12"></line>
+                      <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Grids & Tabelas
+                    </div>
+                    <div class="nav-mega-item-desc">CSS Grid responsivo, flexbox e data-tables</div>
+                  </div>
+                </a>
+
+                <a href="./anatomia.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Anatomia & Técnicas
+                    </div>
+                    <div class="nav-mega-item-desc">Box model, stacking contexts e renderização</div>
+                  </div>
+                </a>
+
+                <a href="./sombras.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="4"></circle>
+                      <path d="M12 2v2"></path>
+                      <path d="M12 20v2"></path>
+                      <path d="m4.93 4.93 1.41 1.41"></path>
+                      <path d="m17.66 17.66 1.41 1.41"></path>
+                      <path d="M2 12h2"></path>
+                      <path d="M20 12h2"></path>
+                      <path d="m6.34 17.66-1.41 1.41"></path>
+                      <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Sombras & Luz
+                    </div>
+                    <div class="nav-mega-item-desc">Elevação, camadas e profundidade visual</div>
+                  </div>
+                </a>
+
+                <a href="./bibliotecas.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                      <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                      <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Componentes & Libs
+                    </div>
+                    <div class="nav-mega-item-desc">Catálogo de design systems e ecossistema</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEÇÃO 2: ARQUITETURA & QUALIDADE -->
+          <div class="nav-section-dropdown" data-section="arch">
+            <button type="button" class="nav-section-trigger" aria-haspopup="true" aria-expanded="false" id="nav-trigger-arch">
+              <span class="nav-section-dot nav-dot-arch"></span>
+              <span>Arquitetura & Regras</span>
+              <span class="nav-section-badge">3</span>
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="nav-mega-menu" role="menu" aria-labelledby="nav-trigger-arch">
+              <div class="nav-mega-header">
+                <div class="nav-mega-header-info">
+                  <span class="nav-mega-title">Arquitetura & Qualidade</span>
+                  <span class="nav-mega-desc">— Padrões, princípios S.O.L.I.D. e referências</span>
+                </div>
+                <span class="nav-mega-count">3 guias</span>
+              </div>
+              <div class="nav-mega-grid nav-grid-3">
+                <a href="./solid.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                      <polyline points="2 17 12 22 22 17"></polyline>
+                      <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Princípios S.O.L.I.D.
+                    </div>
+                    <div class="nav-mega-item-desc">Boas práticas em TypeScript e POO limpa</div>
+                  </div>
+                </a>
+
+                <a href="./regras.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="9 11 12 14 22 4"></polyline>
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Checklist de Regras
+                    </div>
+                    <div class="nav-mega-item-desc">Acessibilidade WCAG, Web Vitals e semântica</div>
+                  </div>
+                </a>
+
+                <a href="./sites.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="2" y1="12" x2="22" y2="12"></line>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Sites de Referência
+                    </div>
+                    <div class="nav-mega-item-desc">Documentações oficiais e portais de referência</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEÇÃO 3: SEGURANÇA & AUDITORIA -->
+          <div class="nav-section-dropdown" data-section="sec">
+            <button type="button" class="nav-section-trigger" aria-haspopup="true" aria-expanded="false" id="nav-trigger-sec">
+              <span class="nav-section-dot nav-dot-sec"></span>
+              <span>Segurança & Auditoria</span>
+              <span class="nav-section-badge">3</span>
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="nav-mega-menu" role="menu" aria-labelledby="nav-trigger-sec">
+              <div class="nav-mega-header">
+                <div class="nav-mega-header-info">
+                  <span class="nav-mega-title">Segurança & Auditoria</span>
+                  <span class="nav-mega-desc">— AppSec, OWASP Top 10 e governança técnica</span>
+                </div>
+                <span class="nav-mega-count">3 guias</span>
+              </div>
+              <div class="nav-mega-grid nav-grid-3">
+                <a href="./seguranca.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Revisão de Segurança
+                    </div>
+                    <div class="nav-mega-item-desc">AppSec, OWASP Top 10, sanitização e CSP</div>
+                  </div>
+                </a>
+
+                <a href="./auditoria.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Auditoria do Sistema
+                    </div>
+                    <div class="nav-mega-item-desc">Diagnóstico de integridade, stack e arquitetura</div>
+                  </div>
+                </a>
+
+                <a href="./tarefas-auditoria.html" class="nav-mega-item" role="menuitem">
+                  <div class="nav-mega-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+                      <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                      <path d="m9 14 2 2 4-4"></path>
+                    </svg>
+                  </div>
+                  <div class="nav-mega-content">
+                    <div class="nav-mega-item-title">
+                      Tarefas de Auditoria
+                    </div>
+                    <div class="nav-mega-item-desc">Checklist acionável de correções e mitigação</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="theme-toggle-btn"
+            aria-label="Alternar tema claro ou escuro"
+          >
+            <!-- SVG injetado via TypeScript -->
+          </button>
+          <button type="button" class="nav-mobile-toggle" id="nav-mobile-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+            <svg class="icon-hamburger" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20V10"/>
+          <path d="M18 20V4"/>
+          <path d="M6 20v-4"/>
+        </svg>
+        Guia de Aprendizado & Memorização Rápida
+      </div>
+
+      <h1 class="hero-title">Controles Visuais & Efeitos CSS de Componentes</h1>
+      <p class="hero-subtitle">
+        Descubra e domine os controles essenciais que podemos exercer sobre componentes de interface:
+        tipos de borda, curvaturas, sombras, contornos acessíveis, superfícies translúcidas e microinterações, com referências diretas de onde cada controle é utilizado.
+      </p>
+
+      <div class="hero-stats-row">
+        <div class="hero-stat-card">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 2"/>
+          </svg>
+          <div class="hero-stat-text"><strong>17</strong> Controles Mapeados</div>
+        </div>
+        <div class="hero-stat-card">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="6" width="18" height="12" rx="3"/>
+          </svg>
+          <div class="hero-stat-text"><strong>10</strong> Famílias de Componentes</div>
+        </div>
+        <div class="hero-stat-card">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 14 14"/>
+          </svg>
+          <div class="hero-stat-text"><strong>Laboratório</strong> Interativo Ao Vivo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 1: Laboratório de Controles Interativos (Studio) -->
+    <section class="studio-section" aria-label="Laboratório de Estilização de Componentes">
+      <div class="studio-container">
+        <div class="studio-header">
+          <div class="studio-title-group">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              Laboratório de Estilização de Componentes
+            </h2>
+            <p>Combine bordas, raios, sombras, vidros e microinterações e teste em tempo real nos componentes.</p>
+          </div>
+
+          <div class="studio-presets-row" id="studio-presets-row">
+            <!-- Injetado via TypeScript -->
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Painel de Ajustes -->
+          <div class="studio-controls-panel">
+            <!-- Seletor do Componente -->
+            <div>
+              <label class="ctrl-demo-label" style="display: block; margin-bottom: 0.35rem;">Escolha o Componente Alvo:</label>
+              <div class="studio-component-tabs" id="studio-component-tabs">
+                <button type="button" class="studio-comp-tab is-active" data-comp="button">Botão</button>
+                <button type="button" class="studio-comp-tab" data-comp="card">Card</button>
+                <button type="button" class="studio-comp-tab" data-comp="input">Input</button>
+                <button type="button" class="studio-comp-tab" data-comp="badge">Badge</button>
+                <button type="button" class="studio-comp-tab" data-comp="modal">Modal</button>
+              </div>
+            </div>
+
+            <!-- Grupo 1: Controles de Borda -->
+            <div class="studio-ctrl-group">
+              <div class="studio-ctrl-header">
+                <strong>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 2"/></svg>
+                  Estilo & Espessura da Borda
+                </strong>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.625rem;">
+                <div>
+                  <span style="font-size: 0.6875rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Tipo de Traço:</span>
+                  <div class="studio-options-grid">
+                    <button type="button" class="studio-opt-btn is-active" data-studio-bstyle="solid">solid</button>
+                    <button type="button" class="studio-opt-btn" data-studio-bstyle="dashed">dashed</button>
+                    <button type="button" class="studio-opt-btn" data-studio-bstyle="double">double</button>
+                    <button type="button" class="studio-opt-btn" data-studio-bstyle="none">sem borda</button>
+                  </div>
+                </div>
+                <div>
+                  <span style="font-size: 0.6875rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Espessura:</span>
+                  <div class="studio-options-grid">
+                    <button type="button" class="studio-opt-btn" data-studio-bwidth="0">0px</button>
+                    <button type="button" class="studio-opt-btn is-active" data-studio-bwidth="1">1px (sutil)</button>
+                    <button type="button" class="studio-opt-btn" data-studio-bwidth="2">2px (foco)</button>
+                    <button type="button" class="studio-opt-btn" data-studio-bwidth="4">4px (forte)</button>
+                  </div>
+                </div>
+                <div>
+                  <span style="font-size: 0.6875rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Cor da Borda:</span>
+                  <div class="studio-options-grid">
+                    <button type="button" class="studio-opt-btn is-active" data-studio-bcolor="subtle">Sutil (Dark)</button>
+                    <button type="button" class="studio-opt-btn" data-studio-bcolor="primary">Primária (Brand)</button>
+                    <button type="button" class="studio-opt-btn" data-studio-bcolor="gradient">Degradê VIP</button>
+                    <button type="button" class="studio-opt-btn" data-studio-bcolor="danger">Alerta</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grupo 2: Curvatura & Raio -->
+            <div class="studio-ctrl-group">
+              <div class="studio-ctrl-header">
+                <strong>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10a6 6 0 0 1 6-6h10"/></svg>
+                  Curvatura dos Cantos (border-radius)
+                </strong>
+              </div>
+              <div class="studio-options-grid">
+                <button type="button" class="studio-opt-btn" data-studio-radius="0">0px (Sharp)</button>
+                <button type="button" class="studio-opt-btn" data-studio-radius="4">4px (Micro)</button>
+                <button type="button" class="studio-opt-btn is-active" data-studio-radius="8">8px (Modern)</button>
+                <button type="button" class="studio-opt-btn" data-studio-radius="16">16px (Soft)</button>
+                <button type="button" class="studio-opt-btn" data-studio-radius="9999">9999px (Pill)</button>
+              </div>
+            </div>
+
+            <!-- Grupo 3: Sombras & Luz -->
+            <div class="studio-ctrl-group">
+              <div class="studio-ctrl-header">
+                <strong>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/></svg>
+                  Sombras, Luz & Elevação (box-shadow)
+                </strong>
+              </div>
+              <div class="studio-options-grid">
+                <button type="button" class="studio-opt-btn" data-studio-shadow="none">Nenhuma</button>
+                <button type="button" class="studio-opt-btn" data-studio-shadow="subtle">Sutil (L1)</button>
+                <button type="button" class="studio-opt-btn" data-studio-shadow="elevated">Elevado (L2)</button>
+                <button type="button" class="studio-opt-btn" data-studio-shadow="floating">Flutuante (L3)</button>
+                <button type="button" class="studio-opt-btn is-active" data-studio-shadow="rim">Rim Light (Apple)</button>
+                <button type="button" class="studio-opt-btn" data-studio-shadow="inset">Inset (Rebaixo)</button>
+                <button type="button" class="studio-opt-btn" data-studio-shadow="glow">Status Glow</button>
+              </div>
+            </div>
+
+            <!-- Grupo 4: Foco & Efeitos de Superfície -->
+            <div class="studio-ctrl-group">
+              <div class="studio-ctrl-header">
+                <strong>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+                  Contorno Acessível & Vidro Fosco
+                </strong>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <div class="studio-options-grid">
+                  <button type="button" class="studio-opt-btn" data-studio-focus="none">Sem Foco</button>
+                  <button type="button" class="studio-opt-btn" data-studio-focus="outline">Outline 2px + Offset</button>
+                  <button type="button" class="studio-opt-btn is-active" data-studio-focus="dual">Dual Ring (A11y)</button>
+                </div>
+                <div style="margin-top: 0.25rem;">
+                  <button type="button" id="opt-glass-btn" class="studio-opt-btn" style="width: 100%;">
+                    Vidro Fosco: Inativo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grupo 5: Microinterações Táteis -->
+            <div class="studio-ctrl-group">
+              <div class="studio-ctrl-header">
+                <strong>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  Microinteração no Hover / Clique
+                </strong>
+              </div>
+              <div class="studio-options-grid">
+                <button type="button" class="studio-opt-btn" data-studio-inter="none">Estático</button>
+                <button type="button" class="studio-opt-btn" data-studio-inter="lift">Levitação (translateY)</button>
+                <button type="button" class="studio-opt-btn is-active" data-studio-inter="tactile">Resposta Tátil (scale)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Ao Vivo + Bloco de Código -->
+          <div class="studio-canvas-panel">
+            <div class="studio-canvas-header">
+              <span>Pré-visualização Ao Vivo do Componente</span>
+              <div class="studio-canvas-actions">
+                <button type="button" id="canvas-bg-toggle" class="canvas-bg-toggle">Fundo Escuro</button>
+              </div>
+            </div>
+
+            <div class="studio-viewport" id="studio-viewport">
+              <div id="studio-target-element">
+                <!-- Renderizado via TypeScript -->
+              </div>
+            </div>
+
+            <div class="studio-code-section">
+              <div class="studio-code-header">
+                <span>Código CSS Gerado para o Componente</span>
+                <button type="button" id="btn-copy-code" class="btn-copy-code">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copiar CSS
+                </button>
+              </div>
+              <pre class="studio-code-pre"><code id="studio-code-pre">/* CSS Gerado */</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 2: Filtros Duplos e Barra de Busca -->
+    <section class="controls-filter-section" aria-label="Filtros e Busca de Controles">
+      <div class="filters-wrapper">
+        <!-- Filtro 1: Categoria de Controle CSS -->
+        <div class="filter-row">
+          <span class="filter-row-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M4 4h16M4 12h16"/></svg>
+            Tipo de Controle:
+          </span>
+          <div class="filter-pills-scroll" id="category-filter-pills">
+            <!-- Injetado via TypeScript -->
+          </div>
+        </div>
+
+        <!-- Filtro 2: Componente Alvo -->
+        <div class="filter-row">
+          <span class="filter-row-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+            Componente Alvo:
+          </span>
+          <div class="filter-pills-scroll" id="component-filter-pills">
+            <!-- Injetado via TypeScript -->
+          </div>
+        </div>
+
+        <!-- Barra de Busca Instantânea -->
+        <div class="controls-search-row">
+          <div class="search-input-box">
+            <span class="search-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input
+              type="search"
+              id="controls-search"
+              class="controls-search-input"
+              placeholder="Pesquisar por controle (ex: border-style, border-radius, box-shadow, botões, modais)..."
+              aria-label="Buscar controles CSS"
+            />
+          </div>
+          <div class="results-badge" id="results-count">
+            Carregando controles...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 3: Catálogo Completo dos Cards Didáticos -->
+    <section class="controls-catalog-section" aria-label="Catálogo de Controles CSS">
+      <div class="controls-grid" id="controls-grid">
+        <!-- Injetado via TypeScript -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div><strong>Guia do Programador</strong> — Controles Visuais & Efeitos CSS de Componentes</div>
+        <div>Mapeamento pedagógico de propriedades CSS, imutabilidade em TypeScript e memorização ativa.</div>
+        <div class="footer-links">
+          <a href="./index.html" class="footer-link">Controles UI/UX</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./controles-css.html" class="footer-link">Controles CSS</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./grids-tables.html" class="footer-link">Grids & Tabelas</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./anatomia.html" class="footer-link">Anatomia & Técnicas</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./regras.html" class="footer-link">Checklist de Regras</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./sites.html" class="footer-link">Sites de Referência</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./solid.html" class="footer-link">Princípios S.O.L.I.D.</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./sombras.html" class="footer-link">Sombras & Iluminação</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./bibliotecas.html" class="footer-link">Conjuntos de Componentes</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./auditoria.html" class="footer-link">Auditoria do Sistema</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./tarefas-auditoria.html" class="footer-link">Tarefas de Auditoria</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./seguranca.html" class="footer-link">Revisão de Segurança</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="#" class="footer-link" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Voltar ao Topo</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botão Flutuante Voltar ao Topo -->
+    <button type="button" id="back-to-top" class="btn-back-top" title="Voltar ao Topo" aria-label="Voltar ao Topo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="19" x2="12" y2="5"/>
+        <polyline points="5 12 12 5 19 12"/>
+      </svg>
+    </button>
+
+    <!-- App Entry Point -->
+    <script type="module" src="/src/controles-css-main.ts"></script>
+  </body>
+</html>
