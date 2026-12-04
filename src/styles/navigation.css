@@ -83,6 +83,10 @@
   border-color: rgba(245, 158, 11, 0.45);
 }
 
+.nav-section-dropdown[data-section="claude"] .nav-section-trigger.is-active-section {
+  border-color: rgba(14, 165, 233, 0.45);
+}
+
 /* Pontos coloridos de identificação da seção */
 .nav-section-dot {
   width: 7px;
@@ -104,6 +108,11 @@
 .nav-dot-sec {
   background-color: var(--color-warning);
   box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+}
+
+.nav-dot-claude {
+  background-color: #0ea5e9;
+  box-shadow: 0 0 6px rgba(14, 165, 233, 0.6);
 }
 
 /* Badge numérico de guias da seção */
@@ -129,6 +138,11 @@
 .nav-section-dropdown[data-section="sec"] .nav-section-badge {
   background: rgba(245, 158, 11, 0.15);
   color: #fbbf24;
+}
+
+.nav-section-dropdown[data-section="claude"] .nav-section-badge {
+  background: rgba(14, 165, 233, 0.15);
+  color: #38bdf8;
 }
 
 /* Chevron */
@@ -233,6 +247,11 @@
     grid-template-columns: repeat(3, minmax(210px, 1fr));
     width: 680px;
   }
+
+  .nav-mega-grid.nav-grid-1 {
+    grid-template-columns: minmax(260px, 1fr);
+    width: 320px;
+  }
 }
 
 /* Cabeçalho do Mega Dropdown */
@@ -271,6 +290,10 @@
 
 .nav-section-dropdown[data-section="sec"] .nav-mega-title {
   color: #fcd34d;
+}
+
+.nav-section-dropdown[data-section="claude"] .nav-mega-title {
+  color: #38bdf8;
 }
 
 .nav-mega-desc {
@@ -326,6 +349,12 @@
   box-shadow: 0 0 0 1px var(--color-warning);
 }
 
+.nav-section-dropdown[data-section="claude"] .nav-mega-item.is-current {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 1px #0ea5e9;
+}
+
 /* Ícone do Item */
 .nav-mega-icon {
   width: 28px;
@@ -358,6 +387,12 @@
   color: #0f172a;
 }
 
+.nav-section-dropdown[data-section="claude"] .nav-mega-item:hover .nav-mega-icon {
+  border-color: #0ea5e9;
+  background: #0ea5e9;
+  color: #ffffff;
+}
+
 .nav-mega-item.is-current .nav-mega-icon {
   border-color: var(--brand-primary);
   background: var(--brand-primary);
@@ -373,6 +408,12 @@
   border-color: var(--color-warning);
   background: var(--color-warning);
   color: #0f172a;
+}
+
+.nav-section-dropdown[data-section="claude"] .nav-mega-item.is-current .nav-mega-icon {
+  border-color: #0ea5e9;
+  background: #0ea5e9;
+  color: #ffffff;
 }
 
 /* Conteúdo de Texto do Item */
@@ -414,6 +455,11 @@
   color: #0f172a;
 }
 
+.nav-section-dropdown[data-section="claude"] .nav-mega-current-tag {
+  background: #0ea5e9;
+  color: #ffffff;
+}
+
 .nav-mega-item-desc {
   font-size: 0.6875rem;
   color: var(--text-muted);
@@ -441,6 +487,10 @@
 
 [data-theme="light"] .nav-section-dropdown[data-section="sec"] .nav-mega-title {
   color: #b45309;
+}
+
+[data-theme="light"] .nav-section-dropdown[data-section="claude"] .nav-mega-title {
+  color: #0369a1;
 }
 
 /* --- BOTÃO HAMBÚRGUER MOBILE --- */
@@ -645,7 +695,8 @@
 
   .nav-mega-grid,
   .nav-mega-grid.nav-grid-ui,
-  .nav-mega-grid.nav-grid-3 {
+  .nav-mega-grid.nav-grid-3,
+  .nav-mega-grid.nav-grid-1 {
     display: flex !important;
     flex-direction: column !important;
     width: 100% !important;

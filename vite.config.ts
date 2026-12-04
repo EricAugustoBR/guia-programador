@@ -17,7 +17,8 @@ export default defineConfig({
         bibliotecas: resolve(import.meta.dirname, 'bibliotecas.html'),
         tarefasAuditoria: resolve(import.meta.dirname, 'tarefas-auditoria.html'),
         auditoria: resolve(import.meta.dirname, 'auditoria.html'),
-        seguranca: resolve(import.meta.dirname, 'seguranca.html')
+        seguranca: resolve(import.meta.dirname, 'seguranca.html'),
+        comandoClaude: resolve(import.meta.dirname, 'comando-claude.html')
       }
     }
   }
