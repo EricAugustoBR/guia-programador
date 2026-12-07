@@ -32,66 +32,7 @@ body {
   transition: background-color var(--transition-base), color var(--transition-base);
 }
 
-/* --- APP BAR / HEADER --- */
-.app-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px);
-  padding: 0.75rem 1.5rem;
-}
-
-.header-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.nav-page-tabs {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: var(--bg-surface-elevated);
-  padding: 0.25rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-subtle);
-  overflow-x: auto;
-  scrollbar-width: none;
-  max-width: 100%;
-}
-
-.nav-page-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.nav-page-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.85rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--text-secondary);
-  border-radius: var(--radius-full);
-  transition: all var(--transition-fast);
-  white-space: nowrap;
-}
-
-.nav-page-tab:hover {
-  color: var(--text-primary);
-}
-
-.nav-page-tab.is-active {
-  background: var(--brand-primary);
-  color: #ffffff;
-  box-shadow: var(--shadow-sm);
-}
+/* --- BRAND & THEME BUTTON (usados na Sidebar e Topbar Mobile) --- */
 
 .brand {
   display: flex;
