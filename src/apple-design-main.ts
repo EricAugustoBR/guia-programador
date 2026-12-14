@@ -356,7 +356,7 @@ class AppleDesignApp {
       const card = document.createElement('article');
       const isHig = skill.repoId === 'apple-hig-skills';
       const detailUrl = `./apple-hig-skill.html?skill=${encodeURIComponent(skill.name)}`;
-      card.className = `apple-skill-card ${isHig ? 'is-clickable' : ''}`;
+      card.className = `apple-skill-card is-clickable ${isHig ? '' : 'is-emil-card'}`;
 
       const repoLabel = isHig ? 'apple-hig-skills' : 'emilkowalski/skills';
       const promptSnippet = `Use a skill ${skill.name}`;
@@ -371,11 +371,7 @@ class AppleDesignApp {
           <strong>Quando chamar:</strong> ${escapeHtml(skill.whenToUse)}
         </div>
         <div class="apple-skill-footer">
-          ${
-            isHig
-              ? `<a href="${detailUrl}" class="apple-skill-open-link">Ver exemplo &amp; código →</a>`
-              : '<span></span>'
-          }
+          <a href="${detailUrl}" class="apple-skill-open-link ${isHig ? '' : 'is-emil'}">Ver exemplo &amp; código →</a>
           <button
             type="button"
             class="apple-copy-btn"
@@ -393,13 +389,11 @@ class AppleDesignApp {
 
       wireCopyButtons(card);
 
-      if (isHig) {
-        card.addEventListener('click', (e) => {
-          const target = e.target as HTMLElement | null;
-          if (target?.closest('button, a')) return;
-          window.location.href = detailUrl;
-        });
-      }
+      card.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('button, a')) return;
+        window.location.href = detailUrl;
+      });
 
       this.skillsGrid.appendChild(card);
     });

@@ -4,6 +4,10 @@ import {
   getAppleHigExampleById,
   type AppleHigExample
 } from './data/apple-hig-examples';
+import {
+  APPLE_EMIL_EXAMPLES,
+  getAppleEmilExampleById
+} from './data/apple-emil-examples';
 
 type CodeTab = 'html' | 'css';
 
@@ -276,6 +280,235 @@ function wireInteractiveDemos(stage: HTMLElement): void {
       techLabel.textContent = verified ? 'Autenticado com Face ID ✓' : 'Confirmar com Passkey / Face ID';
     }
   });
+
+  // --- EMIL KOWALSKI DEMOS ---
+
+  // E1. apple-design: pointerdown / pointerup instant feedback
+  const fluidBtn = stage.querySelector<HTMLButtonElement>('[data-fluid-press]');
+  const fluidState = stage.querySelector<HTMLElement>('[data-fluid-state]');
+  fluidBtn?.addEventListener('pointerdown', () => {
+    if (fluidState) fluidState.textContent = 'Estado: pointerdown imediato (scale 0.95)';
+  });
+  fluidBtn?.addEventListener('pointerup', () => {
+    if (fluidState) fluidState.textContent = 'Estado: solto com retorno elástico';
+  });
+  fluidBtn?.addEventListener('pointercancel', () => {
+    if (fluidState) fluidState.textContent = 'Estado: cancelado';
+  });
+
+  // E2. emil-design-eng: popover anchored to trigger
+  const emilPopBtn = stage.querySelector<HTMLButtonElement>('[data-emil-popover-btn]');
+  const emilPop = stage.querySelector<HTMLElement>('[data-emil-popover]');
+  emilPopBtn?.addEventListener('click', () => {
+    const open = !emilPop?.classList.contains('is-open');
+    emilPop?.classList.toggle('is-open', open);
+    emilPopBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  // E3. animate: toggle card
+  const animBtn = stage.querySelector<HTMLButtonElement>('[data-animate-toggle]');
+  const animCard = stage.querySelector<HTMLElement>('[data-animate-card]');
+  animBtn?.addEventListener('click', () => {
+    animCard?.classList.toggle('is-visible');
+  });
+
+  // E4. animate-expo: snap points
+  const expoSheet = stage.querySelector<HTMLElement>('[data-expo-sheet]');
+  stage.querySelectorAll<HTMLButtonElement>('[data-expo-snap]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const snap = btn.getAttribute('data-expo-snap') ?? 'half';
+      stage.querySelectorAll('[data-expo-snap]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      expoSheet?.setAttribute('data-expo-sheet', snap);
+    });
+  });
+
+  // E5. gestures: 1:1 pointer drag with rubber-band
+  const dragCard = stage.querySelector<HTMLElement>('[data-drag-card]');
+  const dragOffsetLabel = stage.querySelector<HTMLElement>('[data-drag-offset]');
+  if (dragCard) {
+    let dragging = false;
+    let startX = 0;
+
+    dragCard.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      startX = e.clientX;
+      dragCard.setPointerCapture(e.pointerId);
+      dragCard.style.transition = 'none';
+    });
+
+    dragCard.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const rawDx = e.clientX - startX;
+      const limit = 75;
+      const dampedDx =
+        Math.abs(rawDx) <= limit
+          ? rawDx
+          : Math.sign(rawDx) * (limit + (Math.abs(rawDx) - limit) * 0.25);
+      dragCard.style.transform = `translateX(${dampedDx.toFixed(1)}px)`;
+      if (dragOffsetLabel) dragOffsetLabel.textContent = `dx: ${Math.round(dampedDx)}px`;
+    });
+
+    const releaseDrag = (): void => {
+      if (!dragging) return;
+      dragging = false;
+      dragCard.style.transition = 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)';
+      dragCard.style.transform = 'translateX(0px)';
+      if (dragOffsetLabel) dragOffsetLabel.textContent = 'dx: 0px';
+    };
+
+    dragCard.addEventListener('pointerup', releaseDrag);
+    dragCard.addEventListener('pointercancel', releaseDrag);
+  }
+
+  // E6. choreograph: replay stagger
+  const choreoBtn = stage.querySelector<HTMLButtonElement>('[data-choreo-replay]');
+  const choreoList = stage.querySelector<HTMLElement>('[data-choreo-list]');
+  choreoBtn?.addEventListener('click', () => {
+    if (!choreoList) return;
+    choreoList.querySelectorAll<HTMLElement>('.emil-choreo-item').forEach((item) => {
+      item.style.animation = 'none';
+      void item.offsetWidth;
+      item.style.animation = '';
+    });
+  });
+
+  // E7. find-animation-opportunities: sliding tab indicator
+  const tabIndicator = stage.querySelector<HTMLElement>('[data-tab-indicator]');
+  stage.querySelectorAll<HTMLButtonElement>('[data-slide-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-slide-idx') ?? '0');
+      stage.querySelectorAll('[data-slide-idx]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      if (tabIndicator) tabIndicator.style.transform = `translateX(${idx * 100}%)`;
+    });
+  });
+
+  // E8. remove-animations: slow vs fast palette
+  const slowBox = stage.querySelector<HTMLElement>('[data-slow-box]');
+  const fastBox = stage.querySelector<HTMLElement>('[data-fast-box]');
+  stage.querySelector<HTMLButtonElement>('[data-slow-toggle]')?.addEventListener('click', () => {
+    slowBox?.classList.toggle('is-open');
+  });
+  stage.querySelector<HTMLButtonElement>('[data-fast-toggle]')?.addEventListener('click', () => {
+    fastBox?.classList.toggle('is-open');
+  });
+
+  // E9. animation-performance: GPU transform dot
+  const perfDot = stage.querySelector<HTMLElement>('[data-perf-dot]');
+  stage.querySelector<HTMLButtonElement>('[data-perf-toggle]')?.addEventListener('click', () => {
+    perfDot?.classList.toggle('is-moved');
+  });
+
+  // E10. animation-vocabulary: curves playground
+  const vocabDot = stage.querySelector<HTMLElement>('[data-vocab-dot]');
+  stage.querySelectorAll<HTMLButtonElement>('[data-curve]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const curve = btn.getAttribute('data-curve') ?? 'ease-out';
+      stage.querySelectorAll('[data-curve]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      if (vocabDot) {
+        vocabDot.style.transition = `transform 420ms ${curve}`;
+        vocabDot.classList.toggle('is-moved');
+      }
+    });
+  });
+
+  // E11. interrupt-ui: fast interruptible bar
+  const interruptBar = stage.querySelector<HTMLElement>('[data-interrupt-bar]');
+  stage.querySelector<HTMLButtonElement>('[data-interrupt-btn]')?.addEventListener('click', () => {
+    interruptBar?.classList.toggle('is-expanded');
+  });
+
+  // E12. break-ui: worst-case data toggle
+  let stressActive = false;
+  const breakBtn = stage.querySelector<HTMLButtonElement>('[data-break-toggle]');
+  const stressName = stage.querySelector<HTMLElement>('[data-stress-name]');
+  const stressEmail = stage.querySelector<HTMLElement>('[data-stress-email]');
+  const stressCount = stage.querySelector<HTMLElement>('[data-stress-count]');
+  breakBtn?.addEventListener('click', () => {
+    stressActive = !stressActive;
+    if (stressName) {
+      stressName.textContent = stressActive
+        ? 'Maximiliano-Albuquerque-Sobrinho-Neto-de-Oliveira-Ferreira'
+        : 'Ana Silva';
+    }
+    if (stressEmail) {
+      stressEmail.textContent = stressActive
+        ? 'maximiliano.albuquerque.departamento.financeiro@subdominio-corporativo.com.br'
+        : 'ana@empresa.com';
+    }
+    if (stressCount) stressCount.textContent = stressActive ? '999,999+' : '12';
+    breakBtn.textContent = stressActive ? 'Voltar para Dados Normais' : 'Injetar Worst-Case Data';
+  });
+
+  // E13. fix-layout-shift: simulated load with reserved aspect-ratio
+  const clsMedia = stage.querySelector<HTMLElement>('[data-cls-media]');
+  stage.querySelector<HTMLButtonElement>('[data-cls-toggle]')?.addEventListener('click', () => {
+    if (!clsMedia) return;
+    const loaded = !clsMedia.classList.contains('is-loaded');
+    clsMedia.classList.toggle('is-loaded', loaded);
+    clsMedia.textContent = loaded ? 'Imagem carregada · Zero salto de layout!' : 'Reserva fixa 16:9 (CLS = 0)';
+  });
+
+  // E14. prototype: 3-variant switcher
+  const protoCard = stage.querySelector<HTMLElement>('[data-proto-card]');
+  stage.querySelectorAll<HTMLButtonElement>('[data-proto-variant]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const variant = btn.getAttribute('data-proto-variant') ?? 'minimal';
+      stage.querySelectorAll('[data-proto-variant]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      protoCard?.setAttribute('data-proto-card', variant);
+    });
+  });
+
+  // E15. ask-emil: interactive router
+  const routerMap: Readonly<Record<string, { readonly rec: string; readonly why: string }>> = {
+    new: {
+      rec: 'Recomendado: animate → interrupt-ui',
+      why: 'Define curva e propriedades corretas e já valida interrupções rápidas.'
+    },
+    mobile: {
+      rec: 'Recomendado: mobile-native → gestures',
+      why: 'Corrige 100dvh, zoom de inputs iOS, sticky hover e gestos táteis 1:1.'
+    },
+    qa: {
+      rec: 'Recomendado: break-ui → fix-layout-shift → learn-taste',
+      why: 'Estressa layout com dados extremos, elimina CLS e salva regras no DESIGN.md.'
+    }
+  };
+  const routerRec = stage.querySelector<HTMLElement>('[data-router-rec]');
+  const routerWhy = stage.querySelector<HTMLElement>('[data-router-why]');
+  stage.querySelectorAll<HTMLButtonElement>('[data-router-case]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-router-case') ?? 'new';
+      stage.querySelectorAll('[data-router-case]').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const match = routerMap[key] ?? routerMap.new;
+      if (routerRec) routerRec.textContent = match.rec;
+      if (routerWhy) routerWhy.textContent = match.why;
+    });
+  });
+
+  // E16. ask-sonner: toast stack fire
+  const sonnerStack = stage.querySelector<HTMLElement>('[data-sonner-stack]');
+  stage.querySelectorAll<HTMLButtonElement>('[data-sonner-fire]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!sonnerStack) return;
+      const mode = btn.getAttribute('data-sonner-fire');
+      const toast = document.createElement('div');
+      toast.className = 'emil-sonner-toast';
+      toast.innerHTML =
+        mode === 'undo'
+          ? '<span style="display:flex;align-items:center;gap:0.5rem;"><span class="emil-sonner-dot" style="background:#ff9f0a"></span><span>Item arquivado</span></span><button type="button" class="apple-copy-btn">Desfazer</button>'
+          : '<span style="display:flex;align-items:center;gap:0.5rem;"><span class="emil-sonner-dot"></span><span>Alterações salvas com sucesso</span></span>';
+      toast.querySelector('button')?.addEventListener('click', () => toast.remove());
+      sonnerStack.prepend(toast);
+      while (sonnerStack.children.length > 3) {
+        sonnerStack.lastElementChild?.remove();
+      }
+    });
+  });
 }
 
 class AppleHigSkillPage {
@@ -285,6 +518,8 @@ class AppleHigSkillPage {
   };
 
   private readonly skill: AppleHigExample;
+  private readonly repoList: readonly AppleHigExample[];
+  private readonly isEmilRepo: boolean;
   private readonly skillIndex: number;
 
   private rootEl = document.getElementById('hig-detail-shell') as HTMLElement;
@@ -294,11 +529,22 @@ class AppleHigSkillPage {
   constructor() {
     const params = new URLSearchParams(window.location.search);
     const requestedId = params.get('skill') ?? 'hig-components-menus';
-    const found = getAppleHigExampleById(requestedId) ?? APPLE_HIG_EXAMPLES[0];
-    this.skill = found;
-    this.skillIndex = APPLE_HIG_EXAMPLES.findIndex((item) => item.id === found.id);
+    const higMatch = getAppleHigExampleById(requestedId);
+    const emilMatch = higMatch ? undefined : getAppleEmilExampleById(requestedId);
 
-    document.title = `Guia do Programador — ${found.id} (${found.title})`;
+    if (emilMatch) {
+      this.skill = emilMatch;
+      this.repoList = APPLE_EMIL_EXAMPLES;
+      this.isEmilRepo = true;
+    } else {
+      this.skill = higMatch ?? APPLE_HIG_EXAMPLES[0];
+      this.repoList = APPLE_HIG_EXAMPLES;
+      this.isEmilRepo = false;
+    }
+
+    this.skillIndex = this.repoList.findIndex((item) => item.id === this.skill.id);
+
+    document.title = `Guia do Programador — ${this.skill.id} (${this.skill.title})`;
 
     this.initTheme();
     this.setupGlobalListeners();
@@ -353,9 +599,14 @@ class AppleHigSkillPage {
     if (!this.rootEl) return;
 
     const prevSkill =
-      APPLE_HIG_EXAMPLES[(this.skillIndex - 1 + APPLE_HIG_EXAMPLES.length) % APPLE_HIG_EXAMPLES.length];
-    const nextSkill = APPLE_HIG_EXAMPLES[(this.skillIndex + 1) % APPLE_HIG_EXAMPLES.length];
+      this.repoList[(this.skillIndex - 1 + this.repoList.length) % this.repoList.length];
+    const nextSkill = this.repoList[(this.skillIndex + 1) % this.repoList.length];
     const promptText = `Use a skill ${this.skill.id}`;
+    const repoSlug = this.isEmilRepo ? 'emilkowalski/skills' : 'apple-hig-skills';
+    const repoPillClass = this.isEmilRepo ? 'is-emil' : 'is-hig';
+    const rulesHeading = this.isEmilRepo
+      ? 'Princípios de Design Engineering aplicados neste exemplo'
+      : 'Regras da Apple HIG aplicadas neste exemplo';
 
     const rulesHtml = this.skill.higRules
       .map(
@@ -382,12 +633,12 @@ class AppleHigSkillPage {
           <span aria-hidden="true">/</span>
           <span class="hig-breadcrumb-current">${escapeHtml(this.skill.id)}</span>
         </div>
-        <span class="apple-repo-count">${this.skillIndex + 1} de ${APPLE_HIG_EXAMPLES.length} · apple-hig-skills</span>
+        <span class="apple-repo-count">${this.skillIndex + 1} de ${this.repoList.length} · ${repoSlug}</span>
       </nav>
 
       <header class="hig-detail-hero">
         <div class="hig-detail-badges">
-          <span class="apple-skill-repo-pill is-hig">apple-hig-skills</span>
+          <span class="apple-skill-repo-pill ${repoPillClass}">${repoSlug}</span>
           <span class="apple-repo-badge">${escapeHtml(this.skill.categoryLabel)}</span>
           <code class="apple-skill-name">${escapeHtml(this.skill.id)}</code>
         </div>
@@ -442,7 +693,7 @@ class AppleHigSkillPage {
 
       <section class="hig-pedagogy-grid" aria-label="Regras da HIG e memorização">
         <div class="hig-rules-card">
-          <h2>Regras da Apple HIG aplicadas neste exemplo</h2>
+          <h2>${rulesHeading}</h2>
           ${rulesHtml}
         </div>
         <div class="hig-notes-stack">
