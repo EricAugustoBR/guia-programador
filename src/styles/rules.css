@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    DEVELOPMENT CHECKLIST & RULES STYLES
    ========================================================================== */
 
@@ -116,7 +116,7 @@
   align-items: center;
   justify-content: center;
   color: transparent;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   margin-top: 2px;
 }
 
@@ -262,7 +262,7 @@
   padding: 0.75rem;
   margin: 0;
   color: #cbd5e1;
-  background: #090d16;
+  background: var(--bg-code);
   overflow-x: auto;
   line-height: 1.4;
   flex: 1;

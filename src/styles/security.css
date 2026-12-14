@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    REVISÃO DE SEGURANÇA WEB (SECURITY CHECKLIST) — STYLES & LAYOUT
    ========================================================================== */
 
@@ -204,7 +204,7 @@
   color: var(--text-primary);
   font-family: var(--font-sans);
   font-size: 0.9375rem;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .security-search-input:focus {
@@ -231,7 +231,7 @@
   font-weight: 600;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .security-filter-tab:hover {
@@ -262,7 +262,7 @@
   font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   user-select: none;
 }
 
@@ -345,7 +345,7 @@
   font-size: 1rem;
   font-weight: 800;
   margin-top: 0.15rem;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .security-checkbox-btn:hover {
@@ -412,8 +412,8 @@
 }
 
 .badge-essencial {
-  background: rgba(99, 102, 241, 0.15);
-  color: #6366f1;
+  background: var(--brand-primary-subtle);
+  color: var(--brand-primary);
   border: 1px solid rgba(99, 102, 241, 0.3);
   font-size: 0.75rem;
   font-weight: 700;
@@ -476,7 +476,7 @@
 }
 
 .code-box {
-  background: #090d16;
+  background: var(--bg-code);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -528,7 +528,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn-copy-snippet:hover {
@@ -585,7 +585,7 @@
 }
 
 .advice-label.mnemonic {
-  color: #6366f1;
+  color: var(--brand-primary);
 }
 
 .advice-label.pitfall {
@@ -652,7 +652,7 @@
   z-index: 1000;
   transform: translateY(100px);
   opacity: 0;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
   pointer-events: none;
 }
 

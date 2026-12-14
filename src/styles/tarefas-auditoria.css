@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    TAREFAS DE AUDITORIA DO SISTEMA — STYLES & LAYOUT
    Guia do Programador — CSS Moderno e Responsivo
    ========================================================================== */
@@ -56,7 +56,7 @@
 
 .audit-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #6366f1, #10b981);
+  background: linear-gradient(90deg, var(--brand-primary), #10b981);
   border-radius: var(--radius-full);
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -103,7 +103,7 @@
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   white-space: nowrap;
 }
 
@@ -187,7 +187,7 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transition: all var(--transition-normal);
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
 }
 
 .audit-book-card:hover {
@@ -299,7 +299,7 @@
   border-radius: var(--radius-lg);
   padding: 1.75rem;
   box-shadow: var(--shadow-sm);
-  transition: all var(--transition-normal);
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -506,7 +506,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn-copy-prompt:hover {
@@ -622,7 +622,7 @@
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn-toggle-audited:hover {
@@ -772,7 +772,7 @@
   gap: 0.5rem;
   transform: translateY(100px);
   opacity: 0;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
   z-index: 9999;
 }
 

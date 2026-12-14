@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    COMANDO CLAUDE — ESTILOS DO CATÁLOGO DE COMANDOS
    ========================================================================== */
 
@@ -84,7 +84,7 @@
   border-radius: var(--radius-md);
   cursor: pointer;
   flex-shrink: 0;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .claude-cmd-copy-btn:hover {

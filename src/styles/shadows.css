@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    SHADOWS & LIGHTING STUDIO STYLES
    ========================================================================== */
 
@@ -84,7 +84,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .preset-pill-btn:hover {
@@ -248,7 +248,7 @@
   gap: 0.5rem;
   text-align: center;
   padding: 1rem;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   user-select: none;
 }
 
@@ -296,7 +296,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   white-space: nowrap;
 }
 
@@ -314,7 +314,7 @@
   background: var(--bg-surface-elevated);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .stage-btn-pill:hover {

@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    APPLE DESIGN — REPOSITÓRIOS DE SKILLS & CATÁLOGO INTERATIVO
    ========================================================================== */
 
@@ -23,16 +23,16 @@
 
 .apple-repo-card {
   background: var(--bg-surface);
-  border: 1px solid var(--border-medium);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   position: relative;
   overflow: hidden;
-  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-base);
 }
 
 .apple-repo-card::before {
@@ -41,14 +41,16 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #38bdf8, var(--brand-primary), #a855f7);
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--color-info));
+  opacity: 0.75;
 }
 
-.apple-repo-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--brand-primary);
-  box-shadow: var(--shadow-lg);
+@media (hover: hover) {
+  .apple-repo-card:hover {
+    border-color: var(--border-medium);
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .apple-repo-header {
@@ -70,8 +72,8 @@
   width: 46px;
   height: 46px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(56, 189, 248, 0.16));
-  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: var(--brand-primary-subtle);
+  border: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -252,7 +254,7 @@
   border-radius: var(--radius-sm);
   cursor: pointer;
   flex-shrink: 0;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .apple-copy-btn:hover {

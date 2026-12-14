@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    UI / UX CONTROLS & COMPONENTS STYLES
    ========================================================================== */
 
@@ -23,12 +23,16 @@
   border: 1px solid var(--border-medium);
   cursor: pointer;
   user-select: none;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .ui-chip:hover {
   border-color: var(--brand-primary);
   background: var(--bg-surface-hover);
+}
+
+.ui-chip:active {
+  transform: scale(0.96);
 }
 
 .ui-chip.is-active {
@@ -165,8 +169,12 @@
   border-radius: var(--radius-md);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   text-decoration: none;
+}
+
+.ui-btn:active {
+  transform: scale(0.97);
 }
 
 .ui-btn-primary {
@@ -233,33 +241,41 @@
 
 .ui-switch-track {
   position: relative;
-  width: 44px;
-  height: 24px;
-  background: var(--bg-surface-hover);
+  width: 50px;
+  height: 30px;
+  background: var(--material-pill-track);
   border-radius: var(--radius-full);
-  border: 1px solid var(--border-medium);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  border: 1px solid var(--border-subtle);
+  transition: background-color var(--transition-spring), border-color var(--transition-spring);
 }
 
 .ui-switch-thumb {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
   background: #ffffff;
   border-radius: var(--radius-full);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), 0 1px 1px rgba(0, 0, 0, 0.12);
+  transition: transform var(--transition-spring), width var(--transition-fast);
 }
 
 .ui-switch-input:checked + .ui-switch-track {
-  background: var(--brand-primary);
-  border-color: var(--brand-primary);
+  background: var(--color-success);
+  border-color: var(--color-success);
 }
 
 .ui-switch-input:checked + .ui-switch-track .ui-switch-thumb {
   transform: translateX(20px);
+}
+
+.ui-switch-label:active .ui-switch-thumb {
+  width: 30px;
+}
+
+.ui-switch-label:active .ui-switch-input:checked + .ui-switch-track .ui-switch-thumb {
+  transform: translateX(14px);
 }
 
 .ui-switch-input:focus-visible + .ui-switch-track {
@@ -293,7 +309,7 @@
   cursor: pointer;
   display: grid;
   place-content: center;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .ui-radio {
@@ -341,7 +357,7 @@
   border: none;
   border-radius: calc(var(--radius-md) - 2px);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .ui-segmented-btn.is-active {
@@ -511,7 +527,7 @@
   border: none;
   border-bottom: 2px solid transparent;
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .ui-tab:hover {
@@ -544,7 +560,7 @@
   background: var(--bg-surface-elevated);
   color: var(--text-primary);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .ui-page-btn:hover {

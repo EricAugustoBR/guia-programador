@@ -7,6 +7,8 @@
  * - Integração transparente com #theme-toggle-btn usado por todas as páginas
  */
 
+import { initAppleSegmentedControls } from './apple-enhancements';
+
 export interface NavItem {
   readonly file: string;
   readonly href: string;
@@ -27,6 +29,13 @@ interface SidebarState {
   readonly mobileOpen: boolean;
   readonly filterQuery: string;
   readonly openSections: ReadonlySet<string>;
+  readonly spotlightOpen: boolean;
+  readonly spotlightQuery: string;
+  readonly spotlightIndex: number;
+}
+
+interface FlatNavItem extends NavItem {
+  readonly sectionLabel: string;
 }
 
 const STORAGE_KEY_COLLAPSED = 'guia-sidebar-collapsed';
@@ -252,11 +261,21 @@ export function initNavigation(): void {
   const currentFile = getCurrentPageFile();
   const activeSectionId = getSectionForFile(currentFile);
 
+  const flatNavItems: readonly FlatNavItem[] = NAV_SECTIONS.flatMap((section) =>
+    section.items.map((item) => ({
+      ...item,
+      sectionLabel: section.label
+    }))
+  );
+
   let state: SidebarState = {
     collapsed: loadInitialCollapsed(),
     mobileOpen: false,
     filterQuery: '',
-    openSections: loadInitialOpenSections(activeSectionId)
+    openSections: loadInitialOpenSections(activeSectionId),
+    spotlightOpen: false,
+    spotlightQuery: '',
+    spotlightIndex: 0
   };
 
   // Montar container raiz da navegação
@@ -290,13 +309,27 @@ export function initNavigation(): void {
           <span class="brand-title">Guia do Programador</span>
         </a>
       </div>
-      <button
-        type="button"
-        class="mobile-theme-btn"
-        id="mobile-theme-proxy"
-        aria-label="Alternar tema claro ou escuro"
-        title="Alternar tema"
-      ></button>
+      <div class="mobile-topbar-right">
+        <button
+          type="button"
+          class="mobile-spotlight-btn"
+          id="mobile-spotlight-btn"
+          aria-label="Abrir busca rápida Spotlight"
+          title="Busca rápida (⌘K)"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="mobile-theme-btn"
+          id="mobile-theme-proxy"
+          aria-label="Alternar tema claro ou escuro"
+          title="Alternar tema"
+        ></button>
+      </div>
     </header>
 
     <!-- Backdrop do drawer mobile -->
@@ -326,18 +359,36 @@ export function initNavigation(): void {
       </div>
 
       <div class="sidebar-search-wrap">
-        <svg class="sidebar-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input
-          type="search"
-          id="sidebar-filter-input"
-          class="sidebar-search-input"
-          placeholder="Filtrar guias..."
-          aria-label="Filtrar guias do menu lateral"
-          autocomplete="off"
-        />
+        <button
+          type="button"
+          id="sidebar-spotlight-trigger"
+          class="sidebar-spotlight-btn"
+          aria-label="Abrir busca rápida Spotlight (⌘K)"
+          title="Busca rápida Spotlight (⌘K)"
+        >
+          <span class="sidebar-spotlight-left">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="sidebar-spotlight-label">Spotlight...</span>
+          </span>
+          <kbd class="sidebar-spotlight-kbd">⌘K</kbd>
+        </button>
+        <div class="sidebar-filter-box">
+          <svg class="sidebar-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="sidebar-filter-input"
+            class="sidebar-search-input"
+            placeholder="Filtrar menu..."
+            aria-label="Filtrar guias do menu lateral"
+            autocomplete="off"
+          />
+        </div>
       </div>
 
       <nav class="sidebar-nav" id="sidebar-nav" aria-label="Páginas do Guia por Seções"></nav>
@@ -354,6 +405,39 @@ export function initNavigation(): void {
         </div>
       </div>
     </aside>
+
+    <!-- Paleta de Busca Rápida Apple Spotlight (⌘K / Ctrl+K) -->
+    <div
+      class="spotlight-overlay"
+      id="spotlight-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Busca rápida de guias (Spotlight)"
+      aria-hidden="true"
+    >
+      <div class="spotlight-dialog">
+        <div class="spotlight-input-row">
+          <svg class="spotlight-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="spotlight-input"
+            class="spotlight-input"
+            placeholder="Ir para um guia (ex: Apple Design, Controles, S.O.L.I.D., Segurança)..."
+            aria-label="Pesquisar guias no Spotlight"
+            autocomplete="off"
+          />
+          <kbd class="spotlight-esc-kbd">ESC</kbd>
+        </div>
+        <div class="spotlight-list" id="spotlight-list" role="listbox" aria-label="Resultados do Spotlight"></div>
+        <div class="spotlight-footer">
+          <span>↑↓ navegar · Enter abrir</span>
+          <span>Guia do Programador · Spotlight</span>
+        </div>
+      </div>
+    </div>
   `;
 
   const sidebarEl = document.getElementById('app-sidebar') as HTMLElement;
@@ -366,6 +450,87 @@ export function initNavigation(): void {
   const themeRow = document.getElementById('sidebar-theme-row') as HTMLElement;
   const themeLabel = document.getElementById('sidebar-theme-label') as HTMLElement;
   const mobileThemeProxy = document.getElementById('mobile-theme-proxy') as HTMLButtonElement;
+  const sidebarSpotlightTrigger = document.getElementById('sidebar-spotlight-trigger') as HTMLButtonElement;
+  const mobileSpotlightBtn = document.getElementById('mobile-spotlight-btn') as HTMLButtonElement;
+  const spotlightOverlay = document.getElementById('spotlight-overlay') as HTMLElement;
+  const spotlightInput = document.getElementById('spotlight-input') as HTMLInputElement;
+  const spotlightList = document.getElementById('spotlight-list') as HTMLElement;
+
+  const getSpotlightMatches = (query: string): readonly FlatNavItem[] => {
+    const q = query.trim().toLowerCase();
+    if (!q) return flatNavItems;
+    return flatNavItems.filter(
+      (item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.sectionLabel.toLowerCase().includes(q)
+    );
+  };
+
+  const renderSpotlight = (): void => {
+    const matches = getSpotlightMatches(state.spotlightQuery);
+    const safeIndex = matches.length === 0 ? 0 : Math.min(state.spotlightIndex, matches.length - 1);
+    if (safeIndex !== state.spotlightIndex) {
+      state = { ...state, spotlightIndex: safeIndex };
+    }
+
+    spotlightList.innerHTML = '';
+
+    if (matches.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'spotlight-empty';
+      empty.textContent = `Nenhum guia encontrado para "${state.spotlightQuery}".`;
+      spotlightList.appendChild(empty);
+      return;
+    }
+
+    matches.forEach((item, index) => {
+      const isHighlighted = index === state.spotlightIndex;
+      const link = document.createElement('a');
+      link.href = item.href;
+      link.className = `spotlight-item ${isHighlighted ? 'is-highlighted' : ''}`;
+      link.setAttribute('role', 'option');
+      link.setAttribute('aria-selected', String(isHighlighted));
+      link.innerHTML = `
+        <span class="spotlight-item-left">
+          <span class="spotlight-item-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              ${item.iconSvg}
+            </svg>
+          </span>
+          <span class="spotlight-item-copy">
+            <span class="spotlight-item-title">${item.title}</span>
+            <span class="spotlight-item-desc">${item.description}</span>
+          </span>
+        </span>
+        <span class="spotlight-item-section">${item.sectionLabel}</span>
+      `;
+      link.addEventListener('mouseenter', () => {
+        if (state.spotlightIndex !== index) {
+          state = { ...state, spotlightIndex: index };
+          renderSpotlight();
+        }
+      });
+      spotlightList.appendChild(link);
+    });
+  };
+
+  const setSpotlightOpen = (open: boolean): void => {
+    state = {
+      ...state,
+      spotlightOpen: open,
+      spotlightQuery: open ? '' : state.spotlightQuery,
+      spotlightIndex: 0
+    };
+    spotlightOverlay.classList.toggle('is-open', open);
+    spotlightOverlay.setAttribute('aria-hidden', String(!open));
+
+    if (open) {
+      spotlightInput.value = '';
+      renderSpotlight();
+      requestAnimationFrame(() => spotlightInput.focus());
+    }
+  };
 
   const syncThemeUI = (): void => {
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
@@ -574,11 +739,62 @@ export function initNavigation(): void {
     attributeFilter: ['data-theme']
   });
 
+  sidebarSpotlightTrigger.addEventListener('click', () => setSpotlightOpen(true));
+  mobileSpotlightBtn.addEventListener('click', () => setSpotlightOpen(true));
+
+  spotlightOverlay.addEventListener('click', (e) => {
+    if (e.target === spotlightOverlay) {
+      setSpotlightOpen(false);
+    }
+  });
+
+  spotlightInput.addEventListener('input', (e) => {
+    const value = (e.target as HTMLInputElement).value;
+    state = { ...state, spotlightQuery: value, spotlightIndex: 0 };
+    renderSpotlight();
+  });
+
+  spotlightInput.addEventListener('keydown', (e) => {
+    const matches = getSpotlightMatches(state.spotlightQuery);
+    if (matches.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      state = { ...state, spotlightIndex: (state.spotlightIndex + 1) % matches.length };
+      renderSpotlight();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      state = {
+        ...state,
+        spotlightIndex: (state.spotlightIndex - 1 + matches.length) % matches.length
+      };
+      renderSpotlight();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = matches[state.spotlightIndex];
+      if (target) {
+        window.location.href = target.href;
+      }
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.mobileOpen) {
-      state = { ...state, mobileOpen: false };
-      applyLayoutClasses();
-      mobileToggleBtn.focus();
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      setSpotlightOpen(!state.spotlightOpen);
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      if (state.spotlightOpen) {
+        setSpotlightOpen(false);
+        return;
+      }
+      if (state.mobileOpen) {
+        state = { ...state, mobileOpen: false };
+        applyLayoutClasses();
+        mobileToggleBtn.focus();
+      }
     }
   });
 
@@ -594,6 +810,7 @@ export function initNavigation(): void {
   applyLayoutClasses();
   renderNav();
   syncThemeUI();
+  initAppleSegmentedControls();
 }
 
 // Auto-inicialização síncrona compatível com módulos ES (garante #theme-toggle-btn antes das apps)
