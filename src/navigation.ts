@@ -85,6 +85,14 @@ const NAV_SECTIONS: readonly NavSection[] = [
         description: 'Catálogo de design systems e ecossistema',
         iconSvg:
           '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line>'
+      },
+      {
+        file: 'apple-design.html',
+        href: './apple-design.html',
+        title: 'Apple Design',
+        description: 'Repositórios de skills HIG, Fluid Interfaces e polimento UI',
+        iconSvg:
+          '<path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"></path><path d="M10 2c1 .5 2 2 2 5"></path>'
       }
     ]
   },

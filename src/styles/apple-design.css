@@ -1,0 +1,497 @@
+/* ==========================================================================
+   APPLE DESIGN — REPOSITÓRIOS DE SKILLS & CATÁLOGO INTERATIVO
+   ========================================================================== */
+
+.apple-repos-section {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto 2rem;
+  padding: 0 1.5rem;
+}
+
+.apple-repos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .apple-repos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.apple-repo-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.apple-repo-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #38bdf8, var(--brand-primary), #a855f7);
+}
+
+.apple-repo-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.apple-repo-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.apple-repo-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.apple-repo-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(56, 189, 248, 0.16));
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.apple-repo-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.apple-repo-slug {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.apple-repo-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.apple-repo-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--brand-primary-subtle);
+  color: var(--brand-primary);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.apple-repo-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.apple-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.apple-repo-link:hover {
+  background: var(--brand-primary-hover);
+  transform: translateY(-1px);
+}
+
+.apple-repo-concept {
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.apple-repo-why {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: var(--bg-surface-elevated);
+  border-left: 3px solid var(--brand-primary);
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  line-height: 1.5;
+}
+
+.apple-repo-why strong {
+  color: var(--text-primary);
+}
+
+.apple-repo-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.apple-repo-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.apple-highlight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.apple-highlight-row svg {
+  color: var(--color-success);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.apple-commands-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.apple-command-box {
+  background: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.apple-command-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.apple-command-label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.apple-command-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #38bdf8;
+  word-break: break-all;
+}
+
+[data-theme="light"] .apple-command-code {
+  color: #0369a1;
+}
+
+.apple-command-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.apple-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-secondary);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.apple-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--brand-primary);
+}
+
+.apple-copy-btn.is-copied {
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.45);
+  background: var(--color-success-subtle);
+}
+
+.apple-memo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .apple-memo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.apple-pitfall-box,
+.apple-mnemonic-box {
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.apple-pitfall-box {
+  background: var(--color-warning-subtle);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+.apple-pitfall-box strong {
+  color: var(--color-warning);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.apple-mnemonic-box {
+  background: var(--brand-primary-subtle);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+}
+
+.apple-mnemonic-box strong {
+  color: var(--brand-primary);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.apple-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+/* --- COMPARISON MATRIX --- */
+.apple-matrix-section {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto 2rem;
+  padding: 0 1.5rem;
+}
+
+.apple-matrix-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.apple-matrix-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.apple-matrix-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.apple-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  min-width: 620px;
+}
+
+.apple-matrix-table th,
+.apple-matrix-table td {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.apple-matrix-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: var(--bg-surface-elevated);
+}
+
+.apple-matrix-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* --- SKILLS CATALOG GRID --- */
+.apple-skills-header {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto 1rem;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.apple-skills-heading {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+
+.apple-skills-subheading {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.apple-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.15rem;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .apple-skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.apple-skill-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.apple-skill-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.apple-skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.apple-skill-name {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+}
+
+.apple-skill-repo-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.apple-skill-repo-pill.is-hig {
+  background: rgba(16, 185, 129, 0.14);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.apple-skill-repo-pill.is-emil {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+[data-theme="light"] .apple-skill-repo-pill.is-hig {
+  color: #047857;
+}
+
+[data-theme="light"] .apple-skill-repo-pill.is-emil {
+  color: #0369a1;
+}
+
+.apple-skill-summary {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.apple-skill-when {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.apple-skill-when strong {
+  color: var(--text-primary);
+}
