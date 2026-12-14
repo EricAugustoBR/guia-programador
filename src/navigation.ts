@@ -180,6 +180,9 @@ function getCurrentPageFile(): string {
   if (!lastSegment || !lastSegment.endsWith('.html')) {
     return 'index.html';
   }
+  if (lastSegment === 'apple-hig-skill.html') {
+    return 'apple-design.html';
+  }
   return lastSegment;
 }
 

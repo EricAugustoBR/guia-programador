@@ -16,6 +16,7 @@ export default defineConfig({
         sombras: resolve(import.meta.dirname, 'sombras.html'),
         bibliotecas: resolve(import.meta.dirname, 'bibliotecas.html'),
         appleDesign: resolve(import.meta.dirname, 'apple-design.html'),
+        appleHigSkill: resolve(import.meta.dirname, 'apple-hig-skill.html'),
         tarefasAuditoria: resolve(import.meta.dirname, 'tarefas-auditoria.html'),
         auditoria: resolve(import.meta.dirname, 'auditoria.html'),
         seguranca: resolve(import.meta.dirname, 'seguranca.html'),

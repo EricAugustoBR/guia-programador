@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia do Programador — Exemplo Apple HIG Skill</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Exemplo prático interativo e código-fonte de componente construído com as Apple Human Interface Guidelines (HIG Skills)."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body class="has-left-sidebar">
+    <!-- Menu Lateral Esquerdo (renderizado via src/navigation.ts) -->
+    <div id="app-navigation-root"></div>
+
+    <!-- Conteúdo da Skill HIG -->
+    <main class="hig-detail-shell" id="hig-detail-shell">
+      <p style="color: var(--text-muted); text-align: center; padding: 3rem 0;">Carregando exemplo interativo...</p>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div><strong>Guia do Programador</strong> — Apple HIG Skills (Exemplos Interativos &amp; Código)</div>
+        <div>Baseado em <code>raintree-technology/apple-hig-skills</code> com HTML semântico, CSS nativo e acessibilidade.</div>
+        <div class="footer-links">
+          <a href="./apple-design.html" class="footer-link">← Voltar para Apple Design</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./index.html" class="footer-link">Controles UI/UX</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./bibliotecas.html" class="footer-link">Componentes &amp; Libs</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botão Flutuante Voltar ao Topo -->
+    <button type="button" id="back-to-top" class="btn-back-top" title="Voltar ao Topo" aria-label="Voltar ao Topo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+      </svg>
+    </button>
+
+    <!-- App Entry Point -->
+    <script type="module" src="/src/apple-hig-skill-main.ts"></script>
+  </body>
+</html>
