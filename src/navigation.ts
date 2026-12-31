@@ -127,6 +127,14 @@ const NAV_SECTIONS: readonly NavSection[] = [
           '<line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path>'
       },
       {
+        file: 'filas-webhooks.html',
+        href: './filas-webhooks.html',
+        title: 'Filas & Webhooks',
+        description: 'Sistemas distribuídos: filas assíncronas, hooks, webhooks, Redis, RabbitMQ, Kafka e SQS',
+        iconSvg:
+          '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>'
+      },
+      {
         file: 'regras.html',
         href: './regras.html',
         title: 'Checklist de Regras',

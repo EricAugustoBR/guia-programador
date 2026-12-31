@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia do Programador — Filas Assíncronas, Hooks, Webhooks &amp; Redis</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Guia completo de Sistemas Distribuídos: Filas Assíncronas, Hooks, Webhooks, Redis (BullMQ, Streams, Pub/Sub), RabbitMQ, Apache Kafka, AWS SQS/SNS, simulador interativo e quiz de fixação."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body class="has-left-sidebar">
+    <!-- Menu Lateral Esquerdo (renderizado via src/navigation.ts) -->
+    <div id="app-navigation-root"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        Sistemas Distribuídos &amp; Arquitetura Orientada a Eventos
+      </div>
+
+      <h1 class="hero-title">Filas Assíncronas, Hooks, Webhooks &amp; Produtos</h1>
+      <p class="hero-subtitle">
+        Sim — esse é um dos pilares centrais do estudo de <strong>Sistemas Distribuídos</strong>.
+        Domine comunicação desacoplada, <strong>Filas Assíncronas</strong>, <strong>Hooks internos</strong>,
+        <strong>Webhooks seguros (HMAC + Fila)</strong>, garantias de entrega (Idempotência, Retries e DLQ) e
+        saiba exatamente quando usar <strong>Redis</strong>, <strong>RabbitMQ</strong>, <strong>Apache Kafka</strong>,
+        <strong>AWS SQS/SNS</strong> e <strong>NATS</strong>.
+      </p>
+    </section>
+
+    <!-- Main Container -->
+    <main class="async-container">
+      <!-- Quick Jump Pillars -->
+      <nav class="async-pillars-strip" aria-label="Atalhos rápidos dos pilares do guia">
+        <button type="button" class="async-pillar-card" data-jump-category="filas" data-jump-target="topic-filas-assincronas-core">
+          <span class="async-pillar-icon accent-purple" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+              <rect x="3" y="10" width="18" height="4" rx="1"></rect>
+              <rect x="3" y="16" width="18" height="4" rx="1"></rect>
+            </svg>
+          </span>
+          <div>
+            <div class="async-pillar-title">Filas Assíncronas</div>
+            <div class="async-pillar-desc">Producers, Workers, ACK, Retries, DLQ e Pub/Sub</div>
+          </div>
+        </button>
+
+        <button type="button" class="async-pillar-card" data-jump-category="hooks" data-jump-target="topic-hooks-internos">
+          <span class="async-pillar-icon accent-info" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="async-pillar-title">Hooks Internos</div>
+            <div class="async-pillar-desc">Lifecycle, Git Hooks, ORM Hooks vs. React Hooks</div>
+          </div>
+        </button>
+
+        <button type="button" class="async-pillar-card" data-jump-category="webhooks" data-jump-target="topic-webhooks-callbacks-http">
+          <span class="async-pillar-icon accent-success" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"></path>
+              <path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"></path>
+              <path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="async-pillar-title">Webhooks Seguros</div>
+            <div class="async-pillar-desc">HTTP Push, HMAC-SHA256, 200 OK rápido e Idempotência</div>
+          </div>
+        </button>
+
+        <button type="button" class="async-pillar-card" data-jump-category="produtos" data-jump-target="async-products-section">
+          <span class="async-pillar-icon accent-danger" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="async-pillar-title">Redis &amp; Produtos</div>
+            <div class="async-pillar-desc">Redis (BullMQ/Streams), RabbitMQ, Kafka e AWS SQS</div>
+          </div>
+        </button>
+      </nav>
+
+      <!-- Progress Tracking -->
+      <section class="async-progress-card" aria-label="Progresso de domínio do guia de Sistemas Distribuídos">
+        <div class="async-progress-header">
+          <div class="async-progress-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--brand-primary);" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Seu Progresso em Sistemas Distribuídos &amp; Mensageria</span>
+          </div>
+          <div class="async-progress-actions">
+            <span class="async-progress-stat" id="progress-stat">0 de 6 módulos dominados (0%)</span>
+            <button type="button" id="btn-reset-mastered" class="async-reset-btn">Zerar</button>
+          </div>
+        </div>
+        <div class="async-progress-track">
+          <div class="async-progress-fill" id="progress-bar-fill"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Live Simulator -->
+      <section class="async-sim-card" aria-labelledby="sim-heading">
+        <header class="async-sim-header">
+          <div class="async-sim-title-group">
+            <span class="async-sim-kicker">Simulador ao Vivo · Padrão Produção (Webhook → Fila → Worker → DLQ)</span>
+            <h2 class="async-sim-title" id="sim-heading">Veja uma Fila Assíncrona + Webhook em Ação</h2>
+          </div>
+          <div class="async-sim-controls">
+            <button type="button" class="async-sim-btn is-primary" id="sim-btn-webhook">
+              + Webhook (payment.paid)
+            </button>
+            <button type="button" class="async-sim-btn is-purple" id="sim-btn-burst">
+              ⚡ Pico (4 eventos)
+            </button>
+            <button type="button" class="async-sim-btn is-warning" id="sim-btn-duplicate" title="Reenvia o último event_id para testar idempotência">
+              ♻ Reenviar Duplicado
+            </button>
+            <button type="button" class="async-sim-btn is-danger" id="sim-btn-bad-hmac" title="Simula um atacante enviando webhook sem assinatura válida">
+              🛡 HMAC Inválido
+            </button>
+            <button type="button" class="async-sim-btn" id="sim-btn-fail-toggle" aria-pressed="false" title="Ativa falhas no Worker para ver Retry e DLQ">
+              💥 Falhar Worker: OFF
+            </button>
+            <button type="button" class="async-sim-btn" id="sim-btn-clear">
+              Limpar
+            </button>
+          </div>
+        </header>
+
+        <div class="async-sim-body">
+          <div class="async-sim-lanes">
+            <div class="async-sim-lane lane-queue">
+              <div class="async-sim-lane-header">
+                <span class="async-sim-lane-title">1. Fila (Redis / SQS)</span>
+                <span class="async-sim-lane-count" id="sim-count-queue">0</span>
+              </div>
+              <div class="async-sim-items" id="sim-lane-queue"></div>
+            </div>
+
+            <div class="async-sim-lane">
+              <div class="async-sim-lane-header">
+                <span class="async-sim-lane-title">2. Em Processamento (Workers)</span>
+                <span class="async-sim-lane-count" id="sim-count-worker">0</span>
+              </div>
+              <div class="async-sim-items" id="sim-lane-worker"></div>
+            </div>
+
+            <div class="async-sim-lane lane-done">
+              <div class="async-sim-lane-header">
+                <span class="async-sim-lane-title">3. Concluídos (ACK)</span>
+                <span class="async-sim-lane-count" id="sim-count-done">0</span>
+              </div>
+              <div class="async-sim-items" id="sim-lane-done"></div>
+            </div>
+
+            <div class="async-sim-lane lane-dlq">
+              <div class="async-sim-lane-header">
+                <span class="async-sim-lane-title">4. Dead Letter Queue (DLQ)</span>
+                <span class="async-sim-lane-count" id="sim-count-dlq">0</span>
+              </div>
+              <div class="async-sim-items" id="sim-lane-dlq"></div>
+            </div>
+          </div>
+
+          <div class="async-sim-log-bar" id="sim-log" role="log" aria-live="polite" aria-label="Log de eventos do simulador"></div>
+        </div>
+      </section>
+
+      <!-- Search & Category Filter -->
+      <section class="async-toolbar" aria-label="Busca e filtro do guia">
+        <div class="search-wrapper" style="max-width: 580px;">
+          <span class="search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Pesquisar conceito ou produto (ex: redis, bullmq, kafka, hmac, dlq, idempotência, hook)..."
+            autocomplete="off"
+          />
+        </div>
+
+        <nav class="category-nav" id="category-pills" aria-label="Categorias do guia">
+          <!-- Renderizado via TypeScript -->
+        </nav>
+
+        <div class="async-results-meta" id="results-count">Carregando guia...</div>
+      </section>
+
+      <!-- Part 1: Conceptual Modules -->
+      <section id="async-topics-section" aria-labelledby="async-topics-heading">
+        <header class="async-section-header is-first">
+          <span class="async-section-kicker">Parte 1 · Fundamentos de Sistemas Distribuídos</span>
+          <h2 class="async-section-title" id="async-topics-heading">Filas Assíncronas, Hooks, Webhooks &amp; Confiabilidade</h2>
+          <p class="async-section-subtitle">
+            Cada módulo segue o método de memorização ativa do GP: conceito em 1 frase, analogia do mundo real,
+            diagrama visual de arquitetura, código TypeScript pronto para uso, armadilha comum e mnemônico.
+          </p>
+        </header>
+
+        <div class="async-topics-list" id="async-topics-list">
+          <!-- Cards gerados via TypeScript -->
+        </div>
+      </section>
+
+      <!-- Part 2: Market Products (Redis Featured + RabbitMQ, Kafka, SQS, NATS, Svix/Temporal) -->
+      <section id="async-products-section" aria-labelledby="async-products-heading">
+        <header class="async-section-header">
+          <span class="async-section-kicker">Parte 2 · Principais Produtos do Mercado</span>
+          <h2 class="async-section-title" id="async-products-heading">Redis, RabbitMQ, Kafka, AWS SQS/SNS &amp; Mais: O que São e Quando Usar</h2>
+          <p class="async-section-subtitle">
+            Entenda como cada produto funciona por baixo dos panos, suas primitivas (como os 3 modos do <strong>Redis</strong>),
+            exemplos práticos, casos ideais e quando EVITAR para não cair em overengineering.
+          </p>
+        </header>
+
+        <div class="async-products-grid" id="async-products-grid">
+          <!-- Cards de produtos gerados via TypeScript -->
+        </div>
+      </section>
+
+      <!-- Part 3: Decision Matrices -->
+      <section id="async-matrices-section" aria-labelledby="async-matrices-heading">
+        <header class="async-section-header">
+          <span class="async-section-kicker">Parte 3 · Tabelas de Decisão Rápida</span>
+          <h2 class="async-section-title" id="async-matrices-heading">Comparativo de Produtos &amp; Diferença entre Mecanismos</h2>
+          <p class="async-section-subtitle">
+            Referência rápida para escolher a tecnologia certa em projetos reais e nunca mais confundir Hook, Webhook, Fila, Polling e WebSocket.
+          </p>
+        </header>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="async-table-wrap">
+            <table class="async-table" aria-label="Matriz comparativa de produtos de fila e mensageria">
+              <thead>
+                <tr>
+                  <th>Produto / Modo</th>
+                  <th>Modelo</th>
+                  <th>Persistência</th>
+                  <th>Replay Histórico</th>
+                  <th>Complexidade Ops</th>
+                  <th>Melhor Caso de Uso</th>
+                </tr>
+              </thead>
+              <tbody id="product-comparison-tbody">
+                <!-- Linhas geradas via TypeScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="async-table-wrap">
+            <table class="async-table" aria-label="Comparativo entre Hook, Webhook, Fila Assíncrona, Polling e WebSocket">
+              <thead>
+                <tr>
+                  <th>Mecanismo</th>
+                  <th>Escopo</th>
+                  <th>Direção</th>
+                  <th>Exemplo Clássico</th>
+                  <th>Quando Usar</th>
+                </tr>
+              </thead>
+              <tbody id="concept-comparison-tbody">
+                <!-- Linhas geradas via TypeScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Part 4: Interactive Quiz -->
+      <section id="async-quiz-section" aria-labelledby="async-quiz-heading">
+        <header class="async-section-header">
+          <span class="async-section-kicker">Parte 4 · Fixação Ativa</span>
+          <h2 class="async-section-title" id="async-quiz-heading">Quiz: Decisões Reais de Sistemas Distribuídos</h2>
+          <p class="async-section-subtitle">
+            6 cenários clássicos de entrevistas e produção: timeout de webhook, escolha do Redis certo, Hook vs. Webhook, Poison Pill / DLQ, quando usar Kafka e segurança HMAC.
+          </p>
+        </header>
+
+        <div class="async-quiz-grid" id="async-quiz-list">
+          <!-- Perguntas geradas via TypeScript -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div><strong>Guia do Programador</strong> — Sistemas Distribuídos: Filas Assíncronas, Hooks, Webhooks &amp; Redis</div>
+        <div>Arquitetura orientada a eventos, confiabilidade distribuída e guia prático de escolha de brokers e mensageria.</div>
+        <div class="footer-links">
+          <a href="./index.html" class="footer-link">Controles UI/UX</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./solid.html" class="footer-link">Princípios S.O.L.I.D.</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./git-github.html" class="footer-link">Git &amp; GitHub</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./filas-webhooks.html" class="footer-link">Filas &amp; Webhooks</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./regras.html" class="footer-link">Checklist de Regras</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./seguranca.html" class="footer-link">Revisão de Segurança</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="#" class="footer-link" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Voltar ao Topo</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botão Flutuante Voltar ao Topo -->
+    <button type="button" id="back-to-top" class="btn-back-top" title="Voltar ao Topo" aria-label="Voltar ao Topo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+      </svg>
+    </button>
+
+    <!-- App Entry Point -->
+    <script type="module" src="/src/filas-webhooks-main.ts"></script>
+  </body>
+</html>

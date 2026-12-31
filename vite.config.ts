@@ -21,7 +21,8 @@ export default defineConfig({
         auditoria: resolve(import.meta.dirname, 'auditoria.html'),
         seguranca: resolve(import.meta.dirname, 'seguranca.html'),
         comandoClaude: resolve(import.meta.dirname, 'comando-claude.html'),
-        gitGithub: resolve(import.meta.dirname, 'git-github.html')
+        gitGithub: resolve(import.meta.dirname, 'git-github.html'),
+        filasWebhooks: resolve(import.meta.dirname, 'filas-webhooks.html')
       }
     }
   }
