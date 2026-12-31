@@ -228,7 +228,7 @@
 }
 
 .git-topic-card.is-mastered {
-  border-color: rgba(48, 209, 88, 0.45);
+  border-color: var(--color-success-border);
 }
 
 .git-topic-header {
@@ -688,12 +688,12 @@
 
 .git-compare-box.is-bad {
   background: var(--color-danger-subtle);
-  border-color: rgba(255, 69, 58, 0.28);
+  border-color: var(--color-danger-border);
 }
 
 .git-compare-box.is-good {
   background: var(--color-success-subtle);
-  border-color: rgba(48, 209, 88, 0.28);
+  border-color: var(--color-success-border);
 }
 
 .git-compare-heading {
@@ -903,13 +903,13 @@
 
 .git-quiz-feedback.is-correct {
   background: var(--color-success-subtle);
-  border-color: rgba(48, 209, 88, 0.35);
+  border-color: var(--color-success-border);
   color: var(--text-primary);
 }
 
 .git-quiz-feedback.is-wrong {
   background: var(--color-warning-subtle);
-  border-color: rgba(255, 159, 10, 0.35);
+  border-color: var(--color-warning-border);
   color: var(--text-primary);
 }
 

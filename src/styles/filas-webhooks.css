@@ -247,19 +247,19 @@
 
 .async-sim-btn.is-purple {
   background: var(--color-purple-subtle);
-  border-color: rgba(191, 90, 242, 0.45);
+  border-color: var(--color-purple-border);
   color: var(--color-purple);
 }
 
 .async-sim-btn.is-danger {
   background: var(--color-danger-subtle);
-  border-color: rgba(255, 69, 58, 0.45);
+  border-color: var(--color-danger-border);
   color: var(--color-danger);
 }
 
 .async-sim-btn.is-warning {
   background: var(--color-warning-subtle);
-  border-color: rgba(255, 159, 10, 0.45);
+  border-color: var(--color-warning-border);
   color: var(--color-warning);
 }
 
@@ -364,27 +364,27 @@
 }
 
 .async-job-pill.is-webhook {
-  border-color: rgba(10, 132, 255, 0.35);
+  border-color: var(--brand-primary-border);
   background: var(--brand-primary-subtle);
 }
 
 .async-job-pill.is-queued {
-  border-color: rgba(191, 90, 242, 0.35);
+  border-color: var(--color-purple-border);
   background: var(--color-purple-subtle);
 }
 
 .async-job-pill.is-processing {
-  border-color: rgba(255, 159, 10, 0.45);
+  border-color: var(--color-warning-border);
   background: var(--color-warning-subtle);
 }
 
 .async-job-pill.is-done {
-  border-color: rgba(48, 209, 88, 0.35);
+  border-color: var(--color-success-border);
   background: var(--color-success-subtle);
 }
 
 .async-job-pill.is-dlq {
-  border-color: rgba(255, 69, 58, 0.45);
+  border-color: var(--color-danger-border);
   background: var(--color-danger-subtle);
 }
 
@@ -489,7 +489,7 @@
 }
 
 .async-topic-card.is-mastered {
-  border-color: rgba(48, 209, 88, 0.45);
+  border-color: var(--color-success-border);
 }
 
 .async-topic-header {
@@ -830,7 +830,7 @@
 
 .async-product-card.is-featured {
   grid-column: 1 / -1;
-  border-color: rgba(255, 69, 58, 0.38);
+  border-color: var(--color-danger-border);
   box-shadow: var(--shadow-md);
 }
 
@@ -970,12 +970,12 @@
 
 .async-pc-box.is-use {
   background: var(--color-success-subtle);
-  border-color: rgba(48, 209, 88, 0.28);
+  border-color: var(--color-success-border);
 }
 
 .async-pc-box.is-avoid {
   background: var(--color-danger-subtle);
-  border-color: rgba(255, 69, 58, 0.28);
+  border-color: var(--color-danger-border);
 }
 
 .async-pc-heading {
@@ -1192,13 +1192,13 @@
 
 .async-quiz-feedback.is-correct {
   background: var(--color-success-subtle);
-  border-color: rgba(48, 209, 88, 0.35);
+  border-color: var(--color-success-border);
   color: var(--text-primary);
 }
 
 .async-quiz-feedback.is-wrong {
   background: var(--color-warning-subtle);
-  border-color: rgba(255, 159, 10, 0.35);
+  border-color: var(--color-warning-border);
   color: var(--text-primary);
 }
 

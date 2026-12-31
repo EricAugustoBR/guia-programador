@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    LIBRARIES & COMPONENT SETS STYLES
    ========================================================================== */
 
@@ -34,12 +34,12 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--brand-primary), #ec4899);
+  background: linear-gradient(135deg, var(--brand-primary), var(--color-purple));
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 4px 12px var(--brand-primary-subtle);
 }
 
 .rosetta-tabs-bar {
@@ -79,7 +79,7 @@
   background: var(--brand-primary);
   color: #ffffff;
   border-color: var(--brand-primary);
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+  box-shadow: 0 2px 8px var(--brand-primary-subtle);
 }
 
 /* ROSETTA WORKSPACE GRID */
@@ -201,7 +201,8 @@
 /* CODE SNIPPET COLUMN */
 .rosetta-code-col {
   padding: 1.75rem;
-  background: #0d121f;
+  background: var(--bg-code);
+  border-left: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -213,14 +214,14 @@
   justify-content: space-between;
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .rosetta-lang-tag {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-muted);
   text-transform: uppercase;
 }
 
@@ -229,7 +230,7 @@
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.6;
-  color: #e2e8f0;
+  color: var(--text-primary);
   overflow: auto;
   white-space: pre;
   padding-right: 0.5rem;
@@ -295,8 +296,8 @@
 }
 
 .badge-arch-rsc-yes {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10b981;
+  background: var(--color-success-subtle);
+  color: var(--color-success);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
   font-weight: 700;
@@ -304,8 +305,8 @@
 }
 
 .badge-arch-rsc-no {
-  background: rgba(239, 68, 68, 0.15);
-  color: #ef4444;
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
   font-weight: 700;
@@ -313,8 +314,8 @@
 }
 
 .badge-arch-rsc-partial {
-  background: rgba(245, 158, 11, 0.15);
-  color: #f59e0b;
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
   font-weight: 700;
@@ -331,8 +332,8 @@
 }
 
 .badge-lockin-high {
-  background: rgba(239, 68, 68, 0.12);
-  color: #ef4444;
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
   font-weight: 600;
@@ -363,7 +364,7 @@
   font-weight: 700;
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, var(--brand-primary-subtle), rgba(236, 72, 153, 0.2));
+  background: linear-gradient(135deg, var(--brand-primary-subtle), var(--color-purple-subtle));
   color: var(--brand-primary);
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid var(--brand-primary-border);
 }

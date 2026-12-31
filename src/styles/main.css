@@ -25,18 +25,18 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-html[data-theme="light"] {
-  color-scheme: light;
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-app);
   color: var(--text-primary);
-  line-height: 1.5;
+  line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100dvh;
@@ -58,23 +58,25 @@ body {
 .brand-icon {
   width: 32px;
   height: 32px;
-  background: var(--text-primary);
-  border-radius: 9px;
+  background: var(--brand-primary);
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--bg-app);
-  font-weight: 800;
-  font-size: 0.875rem;
-  letter-spacing: -0.04em;
+  color: var(--text-inverse);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: -0.02em;
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-fast), background-color var(--transition-base), color var(--transition-base);
 }
 
 .brand-title {
+  font-family: var(--font-serif);
   font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: -0.022em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .brand-badge {
@@ -118,7 +120,7 @@ body {
   transform: scale(0.95);
 }
 
-/* --- HERO SECTION (Apple Large Title — Left-Aligned, No Text Gradient) --- */
+/* --- HERO SECTION (Paper & Ink Editorial Header) --- */
 .hero {
   max-width: 1400px;
   width: 100%;
@@ -134,16 +136,17 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.25rem 0.7rem;
-  background: var(--bg-surface);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  padding: 0.24rem 0.65rem;
+  background: var(--brand-primary-subtle);
+  color: var(--brand-primary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   margin-bottom: 0.85rem;
-  box-shadow: var(--shadow-sm);
 }
 
 .hero-tag svg {
@@ -151,22 +154,23 @@ body {
 }
 
 .hero-title {
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.032em;
-  margin-bottom: 0.65rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.022em;
+  margin-bottom: 0.7rem;
   color: var(--text-primary);
   background: none;
   -webkit-text-fill-color: currentColor;
 }
 
 .hero-subtitle {
-  font-size: 0.96875rem;
+  font-size: var(--text-base);
   color: var(--text-secondary);
-  max-width: 700px;
+  max-width: 68ch;
   margin: 0 0 1.25rem;
-  line-height: 1.6;
+  line-height: var(--leading-relaxed);
 }
 
 .video-reference {
@@ -219,11 +223,12 @@ body {
   padding: 0.65rem 1rem 0.65rem 2.55rem;
   font-size: 0.9375rem;
   font-family: inherit;
-  background: var(--material-pill-track);
-  border: 1px solid transparent;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   outline: none;
+  box-shadow: var(--shadow-sm);
   transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -234,7 +239,7 @@ body {
 .search-input:focus {
   background: var(--bg-surface);
   border-color: var(--brand-primary);
-  box-shadow: var(--shadow-glow);
+  box-shadow: var(--focus-ring);
 }
 
 .search-icon {
@@ -247,17 +252,19 @@ body {
   display: inline-flex;
 }
 
-/* Apple Segmented Control (Spring Sliding Thumb via navigation.ts) */
+/* Editorial Underline Tabs (Linha Inferior Terracota Deslizante) */
 .category-nav {
   position: relative;
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem;
-  padding: 4px;
-  border-radius: 13px;
-  background: var(--material-pill-track);
-  border: 1px solid var(--border-subtle);
+  gap: 0.25rem 0.4rem;
+  padding: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-subtle);
+  width: 100%;
   max-width: 100%;
 }
 
@@ -269,18 +276,18 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  border-radius: 9px;
-  background: var(--material-pill-thumb);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 0.5px 1px rgba(0, 0, 0, 0.1), var(--specular-top);
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--brand-primary);
+  box-shadow: none;
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
   opacity: 0;
-  will-change: transform, width, height;
+  will-change: transform, width;
   transition:
-    transform var(--transition-spring),
-    width var(--transition-spring),
-    height var(--transition-spring),
-    opacity 160ms ease;
+    transform var(--transition-base),
+    width var(--transition-base),
+    opacity 140ms ease;
 }
 
 .segmented-spring-thumb.is-ready {
@@ -292,53 +299,57 @@ body {
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.42rem 0.82rem;
-  border-radius: 9px;
-  font-size: 0.8125rem;
+  gap: 0.42rem;
+  padding: 0.6rem 0.85rem 0.65rem;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  font-size: 0.84375rem;
   font-weight: 500;
   font-family: inherit;
-  border: 1px solid transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
   user-select: none;
-  transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 @media (hover: hover) {
   .category-pill:hover {
     color: var(--text-primary);
+    background: var(--bg-surface-hover);
   }
 }
 
 .category-pill:active {
-  transform: scale(0.97);
+  transform: none;
 }
 
 .category-pill:focus-visible {
   outline: 2px solid var(--brand-primary);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 .category-pill.is-active {
-  color: var(--text-primary);
+  color: var(--brand-primary);
   font-weight: 600;
 }
 
-/* Fallback caso a barra não tenha o thumb dinâmico inicializado */
+/* Fallback caso a barra não tenha o indicador deslizante inicializado */
 .category-nav:not(.has-spring-thumb) .category-pill.is-active {
-  background: var(--material-pill-thumb);
-  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--brand-primary);
+  background: transparent;
+  box-shadow: none;
 }
 
 .category-pill-count {
-  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   background: var(--bg-surface-elevated);
-  padding: 0.08rem 0.38rem;
-  border-radius: var(--radius-full);
+  padding: 0.06rem 0.36rem;
+  border-radius: var(--radius-xs);
 }
 
 .category-pill.is-active .category-pill-count {
@@ -401,9 +412,10 @@ body {
 }
 
 .card-title {
-  font-size: 1.0625rem;
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
   font-weight: 600;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.014em;
   color: var(--text-primary);
 }
 
@@ -626,7 +638,7 @@ body {
   }
 }
 
-/* Back to Top Floating Button (Apple Translucent Circle) */
+/* Back to Top Floating Button (Editorial Surface Circle) */
 .btn-back-top {
   position: fixed;
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
@@ -634,9 +646,7 @@ body {
   width: 42px;
   height: 42px;
   border-radius: var(--radius-full);
-  background: var(--material-popover);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: var(--bg-surface);
   border: 1px solid var(--border-medium);
   color: var(--text-primary);
   display: flex;
@@ -646,9 +656,9 @@ body {
   box-shadow: var(--shadow-md);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(8px) scale(0.95);
-  transition: opacity var(--transition-fast), transform var(--transition-spring), background-color var(--transition-fast), color var(--transition-fast);
-  z-index: 90;
+  transform: translateY(8px);
+  transition: opacity var(--transition-fast), transform var(--transition-base), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  z-index: var(--z-fab);
 }
 
 .btn-back-top.is-visible {

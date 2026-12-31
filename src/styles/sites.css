@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    SITES & REFERÊNCIAS STYLES
    ========================================================================== */
 
@@ -38,7 +38,7 @@
 }
 
 .site-card.is-featured {
-  border-color: rgba(99, 102, 241, 0.4);
+  border-color: var(--brand-primary-border);
 }
 
 .site-card.is-featured::before {
@@ -48,7 +48,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--brand-primary), #ec4899, #f59e0b);
+  background: linear-gradient(90deg, var(--brand-primary), var(--color-purple), var(--color-warning));
 }
 
 /* --- CARD HEADER --- */
@@ -80,7 +80,7 @@
 }
 
 .site-card.is-featured .site-icon-wrapper {
-  background: linear-gradient(135deg, var(--brand-primary-subtle), rgba(168, 85, 247, 0.15));
+  background: linear-gradient(135deg, var(--brand-primary-subtle), var(--color-purple-subtle));
   border-color: var(--brand-primary);
 }
 
@@ -123,9 +123,9 @@
   letter-spacing: 0.05em;
   padding: 0.15rem 0.45rem;
   border-radius: var(--radius-full);
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: linear-gradient(135deg, var(--color-warning), var(--color-warning));
   color: #ffffff;
-  box-shadow: 0 1px 4px rgba(245, 158, 11, 0.3);
+  box-shadow: 0 1px 4px var(--color-warning-subtle);
 }
 
 /* Botão Link Externo */
@@ -217,13 +217,13 @@
 .site-highlight-item svg {
   flex-shrink: 0;
   margin-top: 3px;
-  color: #10b981;
+  color: var(--color-success);
 }
 
 /* Dica / Mnemônico */
 .site-tip-box {
-  background: rgba(245, 158, 11, 0.08);
-  border: 1px dashed rgba(245, 158, 11, 0.3);
+  background: var(--color-warning-subtle);
+  border: 1px dashed var(--color-warning-border);
   border-radius: var(--radius-md);
   padding: 0.65rem 0.85rem;
   font-size: 0.8125rem;
@@ -235,7 +235,7 @@
 }
 
 .site-tip-box svg {
-  color: #f59e0b;
+  color: var(--color-warning);
   flex-shrink: 0;
   margin-top: 2px;
 }

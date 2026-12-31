@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    APPLE DESIGN — REPOSITÓRIOS DE SKILLS & CATÁLOGO INTERATIVO
    ========================================================================== */
 
@@ -112,7 +112,7 @@
   border-radius: var(--radius-full);
   background: var(--brand-primary-subtle);
   color: var(--brand-primary);
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  border: 1px solid var(--brand-primary-border);
 }
 
 .apple-repo-count {
@@ -227,12 +227,12 @@
 .apple-command-code {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: #38bdf8;
+  color: var(--color-info);
   word-break: break-all;
 }
 
 [data-theme="light"] .apple-command-code {
-  color: #0369a1;
+  color: var(--color-info);
 }
 
 .apple-command-note {
@@ -264,7 +264,7 @@
 
 .apple-copy-btn.is-copied {
   color: var(--color-success);
-  border-color: rgba(16, 185, 129, 0.45);
+  border-color: var(--color-success-border);
   background: var(--color-success-subtle);
 }
 
@@ -291,7 +291,7 @@
 
 .apple-pitfall-box {
   background: var(--color-warning-subtle);
-  border: 1px solid rgba(245, 158, 11, 0.28);
+  border: 1px solid var(--color-warning-border);
 }
 
 .apple-pitfall-box strong {
@@ -302,7 +302,7 @@
 
 .apple-mnemonic-box {
   background: var(--brand-primary-subtle);
-  border: 1px solid rgba(99, 102, 241, 0.28);
+  border: 1px solid var(--brand-primary-border);
 }
 
 .apple-mnemonic-box strong {
@@ -460,15 +460,15 @@
 }
 
 .apple-skill-repo-pill.is-hig {
-  background: rgba(16, 185, 129, 0.14);
-  color: #10b981;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+  border: 1px solid var(--color-success-border);
 }
 
 .apple-skill-repo-pill.is-emil {
-  background: rgba(56, 189, 248, 0.14);
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: var(--color-info-subtle);
+  color: var(--color-info);
+  border: 1px solid var(--color-info-border);
 }
 
 [data-theme="light"] .apple-skill-repo-pill.is-hig {
@@ -476,7 +476,7 @@
 }
 
 [data-theme="light"] .apple-skill-repo-pill.is-emil {
-  color: #0369a1;
+  color: var(--color-info);
 }
 
 .apple-skill-summary {

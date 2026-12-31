@@ -149,7 +149,7 @@
 }
 
 /* ==========================================================================
-   SIDEBAR CONTAINER (Apple macOS Vibrancy Material)
+   SIDEBAR CONTAINER (Paper & Ink Editorial — Opaque Warm Sand Surface)
    ========================================================================== */
 .app-sidebar {
   position: fixed;
@@ -157,16 +157,14 @@
   left: 0;
   bottom: 0;
   width: var(--sidebar-width);
-  z-index: 210;
+  z-index: var(--z-sidebar);
   display: flex;
   flex-direction: column;
-  background: var(--material-sidebar);
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  background: var(--bg-sidebar);
   border-right: 1px solid var(--border-subtle);
   transition:
     width var(--transition-base),
-    transform var(--transition-spring),
+    transform var(--transition-base),
     background-color var(--transition-base),
     border-color var(--transition-base);
 }
@@ -227,9 +225,10 @@
 }
 
 .sidebar-brand-title {
-  font-size: 0.875rem;
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -535,11 +534,12 @@
 }
 
 .sidebar-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.45rem 0.65rem;
-  border-radius: 9px;
+  padding: 0.46rem 0.65rem;
+  border-radius: var(--radius-sm);
   border: 1px solid transparent;
   text-decoration: none;
   color: var(--text-secondary);
@@ -549,18 +549,18 @@
   transition:
     background-color var(--transition-fast),
     color var(--transition-fast),
-    transform var(--transition-fast);
+    border-color var(--transition-fast);
 }
 
 @media (hover: hover) {
   .sidebar-item:hover {
-    background: var(--material-pill-track);
+    background: var(--bg-surface-hover);
     color: var(--text-primary);
   }
 }
 
 .sidebar-item:active {
-  transform: scale(0.98);
+  transform: scale(0.99);
 }
 
 .sidebar-item:focus-visible {
@@ -572,6 +572,17 @@
   background: var(--brand-primary-subtle);
   color: var(--brand-primary);
   font-weight: 600;
+}
+
+.sidebar-item.is-current::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2.5px;
+  border-radius: var(--radius-full);
+  background: var(--brand-primary);
 }
 
 .sidebar-item-icon {

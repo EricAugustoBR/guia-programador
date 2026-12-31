@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Controles CSS de Componentes — Guia do Programador
    Estilos específicos para a página de controles visuais, bordas, sombras e raios
    ========================================================================== */
@@ -58,7 +58,7 @@
 .studio-header {
   padding: 1.5rem;
   border-bottom: 1px solid var(--border-subtle);
-  background: linear-gradient(to right, rgba(99, 102, 241, 0.08), transparent);
+  background: linear-gradient(to right, var(--brand-primary-subtle), transparent);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -290,8 +290,8 @@
 }
 
 .studio-viewport.is-mesh-bg {
-  background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.25), transparent 45%),
-              radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.25), transparent 45%),
+  background: radial-gradient(circle at 20% 30%, var(--brand-primary-subtle), transparent 45%),
+              radial-gradient(circle at 80% 70%, var(--color-purple-subtle), transparent 45%),
               var(--bg-app);
 }
 
@@ -350,7 +350,7 @@
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: #38bdf8;
+  color: var(--color-info);
   white-space: pre-wrap;
   word-break: break-all;
   max-height: 140px;
@@ -534,7 +534,7 @@
 .ctrl-card-header {
   padding: 1.25rem 1.25rem 1rem;
   border-bottom: 1px solid var(--border-subtle);
-  background: linear-gradient(to right, rgba(99, 102, 241, 0.05), transparent);
+  background: linear-gradient(to right, var(--brand-primary-subtle), transparent);
 }
 
 .ctrl-category-badge {
@@ -576,11 +576,11 @@
 .ctrl-prop-tag {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
+  color: var(--color-info);
+  background: var(--color-info-subtle);
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  border: 1px solid var(--color-info-border);
 }
 
 /* Onde é Usado (Componentes Alvo) */

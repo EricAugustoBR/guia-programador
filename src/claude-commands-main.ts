@@ -9,7 +9,7 @@ import {
 class ClaudeCommandsApp {
   private activeCategory: ClaudeCommandCategory = 'all';
   private searchQuery: string = '';
-  private isLightMode: boolean = false;
+  private isLightMode: boolean = true;
 
   private categoryContainer = document.getElementById('category-pills') as HTMLElement | null;
   private commandsGrid = document.getElementById('claude-commands-grid') as HTMLElement | null;
@@ -27,10 +27,8 @@ class ClaudeCommandsApp {
 
   private initTheme(): void {
     const savedTheme = localStorage.getItem('guia-theme');
-    if (savedTheme === 'light') {
-      this.isLightMode = true;
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
+    this.isLightMode = savedTheme !== 'dark';
+      document.documentElement.setAttribute('data-theme', this.isLightMode ? 'light' : 'dark');
     this.updateThemeButton();
   }
 

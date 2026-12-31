@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    TAREFAS DE AUDITORIA DO SISTEMA — STYLES & LAYOUT
    Guia do Programador — CSS Moderno e Responsivo
    ========================================================================== */
@@ -56,15 +56,15 @@
 
 .audit-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--brand-primary), #10b981);
+  background: linear-gradient(90deg, var(--brand-primary), var(--color-success));
   border-radius: var(--radius-full);
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .audit-celebrate-banner {
   display: none;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid #10b981;
+  background: var(--color-success-subtle);
+  border: 1px solid var(--color-success);
   color: var(--color-success);
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
@@ -117,7 +117,7 @@
   background: var(--brand-primary);
   color: #ffffff;
   border-color: var(--brand-primary);
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 2px 8px var(--brand-primary-subtle);
 }
 
 .audit-pill-count {
@@ -209,7 +209,7 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: rgba(99, 102, 241, 0.12);
+  background: var(--brand-primary-subtle);
   color: var(--brand-primary);
   flex-shrink: 0;
 }
@@ -312,8 +312,8 @@
 }
 
 .audit-card.is-audited {
-  border-color: #10b981;
-  background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(16, 185, 129, 0.04) 100%);
+  border-color: var(--color-success);
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--color-success-subtle) 100%);
 }
 
 .audit-card-top {
@@ -356,21 +356,21 @@
 }
 
 .risk-critico {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #ef4444;
+  background: var(--color-danger-subtle);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger);
 }
 
 .risk-alto {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  color: #f59e0b;
+  background: var(--color-warning-subtle);
+  border: 1px solid var(--color-warning-border);
+  color: var(--color-warning);
 }
 
 .risk-medio {
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  color: #3b82f6;
+  background: var(--brand-primary-subtle);
+  border: 1px solid var(--brand-primary-border);
+  color: var(--brand-primary);
 }
 
 .audit-card-title {
@@ -409,8 +409,8 @@
 
 /* --- FAILURE CRITERIA (CRITÉRIOS DE REPROVAÇÃO) --- */
 .audit-failure-criteria {
-  background: rgba(239, 68, 68, 0.05);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: var(--color-danger-subtle);
+  border: 1px solid var(--color-danger-border);
   border-radius: var(--radius-md);
   padding: 1rem 1.25rem;
   display: flex;
@@ -423,7 +423,7 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #ef4444;
+  color: var(--color-danger);
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -445,19 +445,15 @@
 
 /* --- PROMPT BOX --- */
 .audit-prompt-box {
-  background: #0d1117;
-  color: #c9d1d9;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-code);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
-[data-theme="light"] .audit-prompt-box {
-  background: #1e1e2e;
-  color: #e0def4;
-}
 
 .audit-prompt-header {
   background: rgba(255, 255, 255, 0.05);
@@ -476,7 +472,7 @@
   gap: 0.4rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #38bdf8;
+  color: var(--color-info);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -500,9 +496,9 @@
   gap: 0.4rem;
   padding: 0.35rem 0.75rem;
   border-radius: var(--radius-sm);
-  background: rgba(56, 189, 248, 0.15);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #38bdf8;
+  background: var(--color-info-subtle);
+  border: 1px solid var(--color-info-border);
+  color: var(--color-info);
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
@@ -510,15 +506,15 @@
 }
 
 .btn-copy-prompt:hover {
-  background: rgba(56, 189, 248, 0.25);
-  border-color: #38bdf8;
-  color: #ffffff;
+  background: var(--color-info-subtle);
+  border-color: var(--color-info);
+  color: var(--color-info);
 }
 
 .btn-copy-prompt.is-copied {
-  background: rgba(16, 185, 129, 0.2);
-  border-color: #10b981;
-  color: #10b981;
+  background: var(--color-success-subtle);
+  border-color: var(--color-success);
+  color: var(--color-success);
 }
 
 /* --- CODE COMPARISON (BAD VS GOOD) --- */
@@ -544,11 +540,11 @@
 }
 
 .audit-code-block.is-bad {
-  border-left: 4px solid #ef4444;
+  border-left: 4px solid var(--color-danger);
 }
 
 .audit-code-block.is-good {
-  border-left: 4px solid #10b981;
+  border-left: 4px solid var(--color-success);
 }
 
 .audit-code-header {
@@ -562,13 +558,13 @@
 }
 
 .audit-code-header.is-bad {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.06);
+  color: var(--color-danger);
+  background: var(--color-danger-subtle);
 }
 
 .audit-code-header.is-good {
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.06);
+  color: var(--color-success);
+  background: var(--color-success-subtle);
 }
 
 .audit-code-pre {
@@ -593,8 +589,8 @@
 
 /* --- MNEMONIC BOX --- */
 .audit-mnemonic-box {
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px dashed rgba(99, 102, 241, 0.35);
+  background: var(--brand-primary-subtle);
+  border: 1px dashed var(--brand-primary-border);
   border-radius: var(--radius-md);
   padding: 0.65rem 1rem;
   font-size: 0.84rem;
@@ -632,15 +628,15 @@
 }
 
 .btn-toggle-audited.is-checked {
-  background: rgba(16, 185, 129, 0.15);
-  border-color: #10b981;
-  color: #10b981;
+  background: var(--color-success-subtle);
+  border-color: var(--color-success);
+  color: var(--color-success);
 }
 
 /* --- SECTION B: CHECKLIST UNIFICADO CARD --- */
 .audit-unified-box {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(16, 185, 129, 0.06) 100%);
-  border: 2px solid rgba(99, 102, 241, 0.35);
+  background: linear-gradient(135deg, var(--brand-primary-subtle) 0%, var(--color-success-subtle) 100%);
+  border: 2px solid var(--brand-primary-border);
   border-radius: var(--radius-lg);
   padding: 2rem;
   display: flex;
@@ -741,18 +737,18 @@
 }
 
 .audit-severity-tag.critico {
-  background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
 }
 
 .audit-severity-tag.alto {
-  background: rgba(245, 158, 11, 0.2);
-  color: #f59e0b;
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
 }
 
 .audit-severity-tag.medio {
-  background: rgba(59, 130, 246, 0.2);
-  color: #3b82f6;
+  background: var(--brand-primary-subtle);
+  color: var(--brand-primary);
 }
 
 /* --- TOAST NOTIFICATION --- */
@@ -760,7 +756,7 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  background: #10b981;
+  background: var(--color-success);
   color: #ffffff;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-md);

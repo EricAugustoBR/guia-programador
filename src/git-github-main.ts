@@ -130,10 +130,8 @@ function initGitGithubGuide(): void {
   const cheatsheetGridEl = document.getElementById('git-cheatsheet-grid') as HTMLElement | null;
   const quizListEl = document.getElementById('git-quiz-list') as HTMLElement | null;
 
-  const initialLight = localStorage.getItem(STORAGE_KEY_THEME) === 'light';
-  if (initialLight) {
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
+  const initialLight = localStorage.getItem(STORAGE_KEY_THEME) !== 'dark';
+  document.documentElement.setAttribute('data-theme', initialLight ? 'light' : 'dark');
 
   let state: GitGuideState = {
     activeCategory: 'all',

@@ -1,10 +1,12 @@
 /**
- * Apple Design UI Enhancements — Spring Segmented Controls
- * - Anexa automaticamente um indicador deslizante com física de mola (WWDC)
- *   em qualquer barra `.category-nav` do site (sem quebrar listeners das páginas)
- * - Interrompível no meio do movimento e sincronizado via MutationObserver + ResizeObserver
+ * Editorial Underline Tabs — Sliding Ink Indicator
+ * - Anexa automaticamente uma linha inferior deslizante (Paper & Ink Editorial)
+ *   em qualquer barra `.category-nav` do site sem quebrar listeners das páginas
+ * - Sincronizado via MutationObserver + ResizeObserver
  * - Imutável e com tipagem estrita conforme AGENTS.md
  */
+
+const UNDERLINE_HEIGHT_PX = 2;
 
 function syncSegmentedThumb(nav: HTMLElement, thumb: HTMLElement): void {
   const activePill = nav.querySelector<HTMLElement>('.category-pill.is-active');
@@ -20,9 +22,10 @@ function syncSegmentedThumb(nav: HTMLElement, thumb: HTMLElement): void {
 
   if (width === 0 || height === 0) return;
 
+  const underlineTop = top + height - UNDERLINE_HEIGHT_PX;
   thumb.style.width = `${width}px`;
-  thumb.style.height = `${height}px`;
-  thumb.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+  thumb.style.height = `${UNDERLINE_HEIGHT_PX}px`;
+  thumb.style.transform = `translate3d(${left}px, ${underlineTop}px, 0)`;
   thumb.classList.add('is-ready');
 }
 

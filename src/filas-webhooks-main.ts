@@ -210,10 +210,8 @@ function initFilasWebhooksGuide(): void {
   const simBtnFailToggle = document.getElementById('sim-btn-fail-toggle') as HTMLButtonElement | null;
   const simBtnClear = document.getElementById('sim-btn-clear') as HTMLButtonElement | null;
 
-  const initialLight = localStorage.getItem(STORAGE_KEY_THEME) === 'light';
-  if (initialLight) {
-    document.documentElement.setAttribute('data-theme', 'light');
-  }
+  const initialLight = localStorage.getItem(STORAGE_KEY_THEME) !== 'dark';
+  document.documentElement.setAttribute('data-theme', initialLight ? 'light' : 'dark');
 
   let state: AsyncGuideState = {
     activeCategory: 'all',

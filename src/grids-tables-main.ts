@@ -5,7 +5,7 @@ import { GridTableCategory, GridTableItem } from './data/grids-tables';
 class GridsTablesApp {
   private activeCategory: GridTableCategory = 'all';
   private searchQuery: string = '';
-  private isLightMode: boolean = false;
+  private isLightMode: boolean = true;
 
   private categoryContainer = document.getElementById('category-pills') as HTMLElement;
   private itemsGrid = document.getElementById('grids-tables-container') as HTMLElement;
@@ -23,10 +23,8 @@ class GridsTablesApp {
 
   private initTheme(): void {
     const savedTheme = localStorage.getItem('guia-theme');
-    if (savedTheme === 'light') {
-      this.isLightMode = true;
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
+    this.isLightMode = savedTheme !== 'dark';
+      document.documentElement.setAttribute('data-theme', this.isLightMode ? 'light' : 'dark');
     this.updateThemeButton();
   }
 

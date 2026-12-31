@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    DEVELOPMENT CHECKLIST & RULES STYLES
    ========================================================================== */
 
@@ -55,7 +55,7 @@
 
 .checklist-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--brand-primary), #10b981);
+  background: linear-gradient(90deg, var(--brand-primary), var(--color-success));
   border-radius: var(--radius-full);
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -92,7 +92,7 @@
 }
 
 .rule-card.is-checked {
-  border-color: rgba(16, 185, 129, 0.4);
+  border-color: var(--color-success-border);
 }
 
 .rule-header {
@@ -241,27 +241,27 @@
 }
 
 .code-box-bad {
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid var(--color-danger-border);
+  background: var(--color-danger-subtle);
 }
 .code-box-bad .code-box-header {
-  background: rgba(239, 68, 68, 0.2);
+  background: var(--color-danger-subtle);
   color: var(--color-danger);
 }
 
 .code-box-good {
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid var(--color-success-border);
+  background: var(--color-success-subtle);
 }
 .code-box-good .code-box-header {
-  background: rgba(16, 185, 129, 0.2);
+  background: var(--color-success-subtle);
   color: var(--color-success);
 }
 
 .code-box pre {
   padding: 0.75rem;
   margin: 0;
-  color: #cbd5e1;
+  color: var(--text-primary);
   background: var(--bg-code);
   overflow-x: auto;
   line-height: 1.4;
@@ -273,7 +273,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.75rem;
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);

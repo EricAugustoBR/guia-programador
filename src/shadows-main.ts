@@ -22,7 +22,7 @@ interface StudioState {
 class ShadowsApp {
   private activeCategory: ShadowCategory = 'all';
   private searchQuery: string = '';
-  private isLightMode: boolean = false;
+  private isLightMode: boolean = true;
 
   private studioState: StudioState = {
     x: 0,
@@ -73,10 +73,8 @@ class ShadowsApp {
 
   private initTheme(): void {
     const savedTheme = localStorage.getItem('guia-theme');
-    if (savedTheme === 'light') {
-      this.isLightMode = true;
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
+    this.isLightMode = savedTheme !== 'dark';
+      document.documentElement.setAttribute('data-theme', this.isLightMode ? 'light' : 'dark');
     this.updateThemeButton();
   }
 

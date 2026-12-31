@@ -553,10 +553,9 @@ class AppleHigSkillPage {
 
   private initTheme(): void {
     const savedTheme = localStorage.getItem('guia-theme');
-    if (savedTheme === 'light') {
-      this.state = { ...this.state, isLightMode: true };
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
+    const isLight = savedTheme !== 'dark';
+      this.state = { ...this.state, isLightMode: isLight };
+      document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
     this.updateThemeButton();
   }
 

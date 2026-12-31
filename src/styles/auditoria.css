@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    AUDITORIA DO SISTEMA — STYLES & LAYOUT
    ========================================================================== */
 
@@ -55,15 +55,15 @@
 
 .audit-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--brand-primary), #10b981);
+  background: linear-gradient(90deg, var(--brand-primary), var(--color-success));
   border-radius: var(--radius-full);
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .audit-celebrate-banner {
   display: none;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid #10b981;
+  background: var(--color-success-subtle);
+  border: 1px solid var(--color-success);
   color: var(--color-success);
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
@@ -116,7 +116,7 @@
   background: var(--brand-primary);
   color: #ffffff;
   border-color: var(--brand-primary);
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 2px 8px var(--brand-primary-subtle);
 }
 
 .audit-pill-count {
@@ -170,8 +170,8 @@
 
 /* --- MASTER PROMPT BANNER (STATIC QUALITY) --- */
 .audit-master-prompt-box {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.08) 100%);
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  background: linear-gradient(135deg, var(--brand-primary-subtle) 0%, var(--color-success-subtle) 100%);
+  border: 1px solid var(--brand-primary-border);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -224,8 +224,8 @@
 }
 
 .audit-card.is-audited {
-  border-color: #10b981;
-  background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(16, 185, 129, 0.03) 100%);
+  border-color: var(--color-success);
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--color-success-subtle) 100%);
 }
 
 .audit-card-top {
@@ -268,21 +268,21 @@
 }
 
 .risk-critico {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #ef4444;
+  background: var(--color-danger-subtle);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger);
 }
 
 .risk-alto {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  color: #f59e0b;
+  background: var(--color-warning-subtle);
+  border: 1px solid var(--color-warning-border);
+  color: var(--color-warning);
 }
 
 .risk-medio {
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  color: #3b82f6;
+  background: var(--brand-primary-subtle);
+  border: 1px solid var(--brand-primary-border);
+  color: var(--brand-primary);
 }
 
 .audit-card-title {
@@ -338,7 +338,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #818cf8;
+  color: var(--brand-primary);
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -365,13 +365,13 @@
 }
 
 .btn-copy-prompt.copied {
-  background: #10b981;
+  background: var(--color-success);
 }
 
 .audit-prompt-content {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: #e2e8f0;
+  color: var(--text-primary);
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: break-word;
@@ -385,7 +385,7 @@
 }
 
 .audit-prompt-content::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--border-medium);
   border-radius: 3px;
 }
 
@@ -410,13 +410,13 @@
 }
 
 .audit-code-block-bad {
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  background: rgba(239, 68, 68, 0.02);
+  border: 1px solid var(--color-danger-border);
+  background: var(--color-danger-subtle);
 }
 
 .audit-code-block-good {
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  background: rgba(16, 185, 129, 0.02);
+  border: 1px solid var(--color-success-border);
+  background: var(--color-success-subtle);
 }
 
 .audit-code-header {
@@ -429,13 +429,13 @@
 }
 
 .audit-code-header-bad {
-  background: rgba(239, 68, 68, 0.12);
-  color: #ef4444;
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
 }
 
 .audit-code-header-good {
-  background: rgba(16, 185, 129, 0.12);
-  color: #10b981;
+  background: var(--color-success-subtle);
+  color: var(--color-success);
 }
 
 .audit-code-body {
@@ -445,7 +445,7 @@
   font-size: 0.78125rem;
   line-height: 1.5;
   background: var(--bg-code);
-  color: #f8fafc;
+  color: var(--text-primary);
   overflow-x: auto;
   flex-grow: 1;
 }
@@ -494,8 +494,8 @@
 
 /* --- MNEMONIC BANNER --- */
 .audit-mnemonic-box {
-  background: rgba(99, 102, 241, 0.08);
-  border: 1px dashed rgba(99, 102, 241, 0.35);
+  background: var(--brand-primary-subtle);
+  border: 1px dashed var(--brand-primary-border);
   border-radius: var(--radius-md);
   padding: 0.65rem 0.9rem;
   display: flex;
@@ -539,13 +539,13 @@
 
 .btn-toggle-audited:hover {
   background: var(--bg-surface);
-  border-color: #10b981;
+  border-color: var(--color-success);
 }
 
 .btn-toggle-audited.is-checked {
-  background: rgba(16, 185, 129, 0.15);
-  border-color: #10b981;
-  color: #10b981;
+  background: var(--color-success-subtle);
+  border-color: var(--color-success);
+  color: var(--color-success);
 }
 
 /* --- TOAST NOTIFICATION --- */
@@ -553,7 +553,7 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  background: #10b981;
+  background: var(--color-success);
   color: #ffffff;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-md);

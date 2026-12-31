@@ -5,7 +5,7 @@ class DevRulesApp {
   private checkedRules: Set<string> = new Set();
   private searchQuery: string = '';
   private activeCategory: string = 'all';
-  private isLightMode: boolean = false;
+  private isLightMode: boolean = true;
 
   private rulesListContainer = document.getElementById('rules-list') as HTMLElement;
   private searchInput = document.getElementById('search-input') as HTMLInputElement;
@@ -28,10 +28,8 @@ class DevRulesApp {
 
   private initTheme(): void {
     const savedTheme = localStorage.getItem('guia-theme');
-    if (savedTheme === 'light') {
-      this.isLightMode = true;
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
+    this.isLightMode = savedTheme !== 'dark';
+      document.documentElement.setAttribute('data-theme', this.isLightMode ? 'light' : 'dark');
     this.updateThemeButton();
   }
 

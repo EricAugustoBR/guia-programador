@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    COMANDO CLAUDE — ESTILOS DO CATÁLOGO DE COMANDOS
    ========================================================================== */
 
@@ -32,7 +32,7 @@
 
 .claude-cmd-card:hover {
   transform: translateY(-2px);
-  border-color: #0ea5e9;
+  border-color: var(--color-info);
   box-shadow: var(--shadow-md);
 }
 
@@ -55,9 +55,9 @@
   font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 600;
-  color: #38bdf8;
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(14, 165, 233, 0.25);
+  color: var(--color-info);
+  background: var(--color-info-subtle);
+  border: 1px solid var(--color-info-border);
   padding: 0.3rem 0.6rem;
   border-radius: var(--radius-md);
   word-break: break-word;
@@ -65,9 +65,9 @@
 }
 
 [data-theme="light"] .claude-cmd-code {
-  color: #0369a1;
-  background: rgba(14, 165, 233, 0.1);
-  border-color: rgba(14, 165, 233, 0.3);
+  color: var(--color-info);
+  background: var(--color-info-subtle);
+  border-color: var(--color-info-border);
 }
 
 .claude-cmd-copy-btn {
@@ -89,14 +89,14 @@
 
 .claude-cmd-copy-btn:hover {
   color: var(--text-primary);
-  border-color: #0ea5e9;
-  background: rgba(14, 165, 233, 0.1);
+  border-color: var(--color-info);
+  background: var(--color-info-subtle);
 }
 
 .claude-cmd-copy-btn.is-copied {
-  color: #10b981;
-  border-color: rgba(16, 185, 129, 0.45);
-  background: rgba(16, 185, 129, 0.12);
+  color: var(--color-success);
+  border-color: var(--color-success-border);
+  background: var(--color-success-subtle);
 }
 
 .claude-cmd-meta {
@@ -123,14 +123,14 @@
   font-weight: 600;
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-full);
-  background: rgba(245, 158, 11, 0.14);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-border);
 }
 
 [data-theme="light"] .claude-cmd-flag-badge {
   color: #b45309;
-  background: rgba(245, 158, 11, 0.12);
+  background: var(--color-warning-subtle);
 }
 
 .claude-cmd-desc {

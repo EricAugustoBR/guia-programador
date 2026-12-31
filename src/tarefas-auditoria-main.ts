@@ -19,7 +19,7 @@ class SystemAuditApp {
   private activeCategory: AuditCategory = 'all';
   private searchQuery: string = '';
   private auditedItems: Set<string> = new Set();
-  private isLightMode: boolean = false;
+  private isLightMode: boolean = true;
 
   // DOM Elements
   private themeToggleBtn = document.getElementById('theme-toggle-btn') as HTMLButtonElement;
@@ -55,10 +55,8 @@ class SystemAuditApp {
   // --- TEMA CLARO / ESCURO ---
   private initTheme(): void {
     const savedTheme = localStorage.getItem('guia-theme');
-    if (savedTheme === 'light') {
-      this.isLightMode = true;
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
+    this.isLightMode = savedTheme !== 'dark';
+      document.documentElement.setAttribute('data-theme', this.isLightMode ? 'light' : 'dark');
     this.updateThemeButton();
   }
 

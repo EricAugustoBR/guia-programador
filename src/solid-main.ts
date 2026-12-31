@@ -10,7 +10,7 @@ class SolidPrinciplesApp {
   private searchQuery: string = '';
   private masteredPrinciples: Set<string> = new Set();
   private quizAnswers: Map<string, string> = new Map(); // quizId -> selectedOptionLetter
-  private isLightMode: boolean = false;
+  private isLightMode: boolean = true;
 
   // DOM Elements
   private themeToggleBtn = document.getElementById('theme-toggle-btn') as HTMLButtonElement;
@@ -35,10 +35,8 @@ class SolidPrinciplesApp {
 
   private initTheme(): void {
     const savedTheme = localStorage.getItem('guia-theme');
-    if (savedTheme === 'light') {
-      this.isLightMode = true;
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
+    this.isLightMode = savedTheme !== 'dark';
+      document.documentElement.setAttribute('data-theme', this.isLightMode ? 'light' : 'dark');
     this.updateThemeButton();
   }
 

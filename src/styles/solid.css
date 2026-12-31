@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    PRINCÍPIOS S.O.L.I.D. — STYLES & LAYOUT
    ========================================================================== */
 
@@ -55,7 +55,7 @@
 
 .solid-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--brand-primary), #10b981);
+  background: linear-gradient(90deg, var(--brand-primary), var(--color-success));
   border-radius: var(--radius-full);
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -101,11 +101,11 @@
   flex-shrink: 0;
 }
 
-.acronym-badge-s { background: #3b82f6; }
-.acronym-badge-o { background: #10b981; }
-.acronym-badge-l { background: #f59e0b; }
-.acronym-badge-i { background: #8b5cf6; }
-.acronym-badge-d { background: #06b6d4; }
+.acronym-badge-s { background: var(--brand-primary); }
+.acronym-badge-o { background: var(--color-success); }
+.acronym-badge-l { background: var(--color-warning); }
+.acronym-badge-i { background: var(--color-purple); }
+.acronym-badge-d { background: var(--color-info); }
 
 .acronym-info-letter {
   font-size: 0.8125rem;
@@ -177,7 +177,7 @@
 }
 
 .solid-card.is-mastered {
-  border-color: rgba(16, 185, 129, 0.45);
+  border-color: var(--color-success-border);
 }
 
 /* Card Header */
@@ -211,11 +211,11 @@
   flex-shrink: 0;
 }
 
-.solid-letter-circle.color-primary { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
-.solid-letter-circle.color-success { background: linear-gradient(135deg, #10b981, #047857); }
-.solid-letter-circle.color-warning { background: linear-gradient(135deg, #f59e0b, #b45309); }
-.solid-letter-circle.color-purple  { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-.solid-letter-circle.color-info    { background: linear-gradient(135deg, #06b6d4, #0e7490); }
+.solid-letter-circle.color-primary { background: linear-gradient(135deg, var(--brand-primary), #1d4ed8); }
+.solid-letter-circle.color-success { background: linear-gradient(135deg, var(--color-success), #047857); }
+.solid-letter-circle.color-warning { background: linear-gradient(135deg, var(--color-warning), #b45309); }
+.solid-letter-circle.color-purple  { background: linear-gradient(135deg, var(--color-purple), #6d28d9); }
+.solid-letter-circle.color-info    { background: linear-gradient(135deg, var(--color-info), #0e7490); }
 
 .solid-title-block {
   display: flex;
@@ -285,7 +285,7 @@
 
 /* Real-World Metaphor Card */
 .solid-analogy-box {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.07), rgba(168, 85, 247, 0.04));
+  background: linear-gradient(135deg, var(--brand-primary-subtle), var(--color-purple-subtle));
   border: 1px solid var(--brand-primary-subtle);
   border-radius: var(--radius-md);
   padding: 1.1rem 1.25rem;
@@ -376,11 +376,11 @@
 }
 
 .solid-code-card-bad {
-  border-color: rgba(239, 68, 68, 0.35);
+  border-color: var(--color-danger-border);
 }
 
 .solid-code-card-good {
-  border-color: rgba(16, 185, 129, 0.35);
+  border-color: var(--color-success-border);
 }
 
 .solid-code-header {
@@ -395,15 +395,15 @@
 }
 
 .solid-code-card-bad .solid-code-header {
-  background: rgba(239, 68, 68, 0.15);
+  background: var(--color-danger-subtle);
   color: var(--color-danger);
-  border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+  border-bottom: 1px solid var(--color-danger-border);
 }
 
 .solid-code-card-good .solid-code-header {
-  background: rgba(16, 185, 129, 0.15);
+  background: var(--color-success-subtle);
   color: var(--color-success);
-  border-bottom: 1px solid rgba(16, 185, 129, 0.25);
+  border-bottom: 1px solid var(--color-success-border);
 }
 
 .solid-copy-btn {
@@ -427,7 +427,7 @@
 .solid-code-card pre {
   padding: 0.85rem;
   margin: 0;
-  color: #cbd5e1;
+  color: var(--text-primary);
   background: var(--bg-code);
   overflow-x: auto;
   line-height: 1.45;
@@ -440,7 +440,7 @@
   font-size: 0.725rem;
   color: var(--text-secondary);
   border-top: 1px solid var(--border-subtle);
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--bg-surface-elevated);
 }
 
 /* Advice & Mnemonic Bar */
