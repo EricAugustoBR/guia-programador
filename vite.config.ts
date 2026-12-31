@@ -20,7 +20,8 @@ export default defineConfig({
         tarefasAuditoria: resolve(import.meta.dirname, 'tarefas-auditoria.html'),
         auditoria: resolve(import.meta.dirname, 'auditoria.html'),
         seguranca: resolve(import.meta.dirname, 'seguranca.html'),
-        comandoClaude: resolve(import.meta.dirname, 'comando-claude.html')
+        comandoClaude: resolve(import.meta.dirname, 'comando-claude.html'),
+        gitGithub: resolve(import.meta.dirname, 'git-github.html')
       }
     }
   }

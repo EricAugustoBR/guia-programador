@@ -119,6 +119,14 @@ const NAV_SECTIONS: readonly NavSection[] = [
           '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>'
       },
       {
+        file: 'git-github.html',
+        href: './git-github.html',
+        title: 'Git & GitHub',
+        description: 'Manual completo: branches, worktrees, PRs, Issues e Big Tech',
+        iconSvg:
+          '<line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path>'
+      },
+      {
         file: 'regras.html',
         href: './regras.html',
         title: 'Checklist de Regras',

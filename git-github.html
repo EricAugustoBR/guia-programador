@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia do Programador — Manual Completo de Git &amp; GitHub</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Manual compreensivo de Git e GitHub para iniciantes e profissionais: as 3 áreas do Git, branches, worktrees, Issues, Pull Requests, comandos de resgate, boas práticas de Big Tech e quiz interativo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body class="has-left-sidebar">
+    <!-- Menu Lateral Esquerdo (renderizado via src/navigation.ts) -->
+    <div id="app-navigation-root"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="6" y1="3" x2="6" y2="15"></line>
+          <circle cx="18" cy="6" r="3"></circle>
+          <circle cx="6" cy="18" r="3"></circle>
+          <path d="M18 9a9 9 0 0 1-9 9"></path>
+        </svg>
+        Versionamento, Colaboração &amp; Engenharia Moderna
+      </div>
+
+      <h1 class="hero-title">Manual Completo de Git &amp; GitHub</h1>
+      <p class="hero-subtitle">
+        Do zero ao fluxo profissional usado em grandes empresas: entenda de verdade as 3 áreas do Git,
+        <strong>Branches</strong>, <strong>Worktrees</strong>, <strong>Issues</strong>, <strong>Pull Requests (PRs)</strong>,
+        comandos de resgate e os padrões de engenharia recomendados por Google, Meta, Microsoft, Stripe e projetos open source.
+      </p>
+    </section>
+
+    <!-- Main Container -->
+    <main class="git-container">
+      <!-- Quick Jump Pillars -->
+      <nav class="git-pillars-strip" aria-label="Atalhos rápidos dos pilares do manual">
+        <button type="button" class="git-pillar-card" data-jump-category="branches" data-jump-target="topic-branches-merge-rebase">
+          <span class="git-pillar-icon accent-success" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="6" y1="3" x2="6" y2="15"></line>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <path d="M18 9a9 9 0 0 1-9 9"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="git-pillar-title">Branches &amp; Merge</div>
+            <div class="git-pillar-desc">Ponteiros leves, switch, merge, rebase e conflitos</div>
+          </div>
+        </button>
+
+        <button type="button" class="git-pillar-card" data-jump-category="worktrees" data-jump-target="topic-git-worktrees">
+          <span class="git-pillar-icon accent-purple" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M6.5 10v7.5H14"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="git-pillar-title">Worktrees</div>
+            <div class="git-pillar-desc">Múltiplas branches abertas em pastas separadas sem stash</div>
+          </div>
+        </button>
+
+        <button type="button" class="git-pillar-card" data-jump-category="github" data-jump-target="topic-github-pull-requests">
+          <span class="git-pillar-icon accent-primary" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="18" r="3"></circle>
+              <circle cx="6" cy="6" r="3"></circle>
+              <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
+              <line x1="6" y1="9" x2="6" y2="21"></line>
+            </svg>
+          </span>
+          <div>
+            <div class="git-pillar-title">PRs &amp; Issues</div>
+            <div class="git-pillar-desc">Planejamento, Code Review, CI Checks e Squash Merge</div>
+          </div>
+        </button>
+
+        <button type="button" class="git-pillar-card" data-jump-category="boas-praticas" data-jump-target="git-best-practices-section">
+          <span class="git-pillar-icon accent-warning" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </span>
+          <div>
+            <div class="git-pillar-title">Boas Práticas Big Tech</div>
+            <div class="git-pillar-desc">8 padrões das grandes empresas e projetos open source</div>
+          </div>
+        </button>
+      </nav>
+
+      <!-- Progress Tracking -->
+      <section class="git-progress-card" aria-label="Progresso de estudo do manual Git e GitHub">
+        <div class="git-progress-header">
+          <div class="git-progress-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--brand-primary);" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Seu Progresso no Manual Git &amp; GitHub</span>
+          </div>
+          <div class="git-progress-actions">
+            <span class="git-progress-stat" id="progress-stat">0 de 7 módulos dominados (0%)</span>
+            <button type="button" id="btn-reset-mastered" class="git-reset-btn">Zerar</button>
+          </div>
+        </div>
+        <div class="git-progress-track">
+          <div class="git-progress-fill" id="progress-bar-fill"></div>
+        </div>
+      </section>
+
+      <!-- Search & Category Filter -->
+      <section class="git-toolbar" aria-label="Busca e filtro do manual">
+        <div class="search-wrapper" style="max-width: 580px;">
+          <span class="search-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Pesquisar conceito ou comando (ex: worktree, PR, issue, rebase, reflog, squash, google)..."
+            autocomplete="off"
+          />
+        </div>
+
+        <nav class="category-nav" id="category-pills" aria-label="Categorias do manual Git e GitHub">
+          <!-- Renderizado via TypeScript -->
+        </nav>
+
+        <div class="git-results-meta" id="results-count">Carregando manual...</div>
+      </section>
+
+      <!-- Part 1: Conceptual Manual Modules -->
+      <section id="git-topics-section" aria-labelledby="git-topics-heading">
+        <header class="git-section-header is-first">
+          <span class="git-section-kicker">Parte 1 · Fundamentos ao Domínio Completo</span>
+          <h2 class="git-section-title" id="git-topics-heading">Entendendo Git &amp; GitHub por Dentro</h2>
+          <p class="git-section-subtitle">
+            Cada módulo segue o método de memorização ativa: conceito em 1 frase, analogia da vida real, diagrama visual,
+            comandos prontos para copiar, armadilha comum e mnemônico de fixação.
+          </p>
+        </header>
+
+        <div class="git-topics-list" id="git-topics-list">
+          <!-- Cards gerados via TypeScript -->
+        </div>
+      </section>
+
+      <!-- Part 2: Big Tech Best Practices -->
+      <section id="git-best-practices-section" aria-labelledby="git-bp-heading">
+        <header class="git-section-header">
+          <span class="git-section-kicker">Parte 2 · Padrão de Engenharia das Grandes Empresas</span>
+          <h2 class="git-section-title" id="git-bp-heading">Boas Práticas Recomendadas por Big Tech &amp; Grandes Projetos</h2>
+          <p class="git-section-subtitle">
+            Práticas validadas em escala por times de engenharia como Google, Meta, Microsoft, GitHub, Stripe, Netflix,
+            Vercel e grandes comunidades open source para manter velocidade alta com máxima segurança.
+          </p>
+        </header>
+
+        <div class="git-bp-grid" id="git-best-practices-grid">
+          <!-- Cards gerados via TypeScript -->
+        </div>
+      </section>
+
+      <!-- Part 3: Copyable Command Cheatsheet -->
+      <section id="git-cheatsheet-section" aria-labelledby="git-cheatsheet-heading">
+        <header class="git-section-header">
+          <span class="git-section-kicker">Parte 3 · Referência de Bolso</span>
+          <h2 class="git-section-title" id="git-cheatsheet-heading">Cheatsheet Rápido de Comandos</h2>
+          <p class="git-section-subtitle">
+            Os comandos essenciais do dia a dia, gerenciamento de worktrees e ferramentas de resgate prontos para copiar com um clique.
+          </p>
+        </header>
+
+        <div class="git-cheatsheet-grid" id="git-cheatsheet-grid">
+          <!-- Grupos gerados via TypeScript -->
+        </div>
+      </section>
+
+      <!-- Part 4: Interactive Quiz -->
+      <section id="git-quiz-section" aria-labelledby="git-quiz-heading">
+        <header class="git-section-header">
+          <span class="git-section-kicker">Parte 4 · Fixação Ativa</span>
+          <h2 class="git-section-title" id="git-quiz-heading">Quiz: Situações Reais de Trabalho com Git &amp; GitHub</h2>
+          <p class="git-section-subtitle">
+            Teste sua tomada de decisão em 5 cenários clássicos do dia a dia profissional (worktrees, revert na main, Issues, tamanho de PR e vazamento de segredos).
+          </p>
+        </header>
+
+        <div class="git-quiz-grid" id="git-quiz-list">
+          <!-- Perguntas geradas via TypeScript -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div><strong>Guia do Programador</strong> — Manual Completo de Git &amp; GitHub</div>
+        <div>Versionamento moderno, trabalho paralelo com Worktrees, colaboração via PRs/Issues e práticas de Big Tech.</div>
+        <div class="footer-links">
+          <a href="./index.html" class="footer-link">Controles UI/UX</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./controles-css.html" class="footer-link">Controles CSS</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./grids-tables.html" class="footer-link">Grids &amp; Tabelas</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./anatomia.html" class="footer-link">Anatomia &amp; Técnicas</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./regras.html" class="footer-link">Checklist de Regras</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./sites.html" class="footer-link">Sites de Referência</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./solid.html" class="footer-link">Princípios S.O.L.I.D.</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./git-github.html" class="footer-link">Git &amp; GitHub</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./sombras.html" class="footer-link">Sombras &amp; Iluminação</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./bibliotecas.html" class="footer-link">Conjuntos de Componentes</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./auditoria.html" class="footer-link">Auditoria do Sistema</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./tarefas-auditoria.html" class="footer-link">Tarefas de Auditoria</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./seguranca.html" class="footer-link">Revisão de Segurança</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="./comando-claude.html" class="footer-link">Comando Claude</a>
+          <span style="opacity: 0.3;">•</span>
+          <a href="#" class="footer-link" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Voltar ao Topo</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botão Flutuante Voltar ao Topo -->
+    <button type="button" id="back-to-top" class="btn-back-top" title="Voltar ao Topo" aria-label="Voltar ao Topo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+      </svg>
+    </button>
+
+    <!-- App Entry Point -->
+    <script type="module" src="/src/git-github-main.ts"></script>
+  </body>
+</html>
